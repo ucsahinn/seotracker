@@ -1132,7 +1132,7 @@ Projede birden çok site denetlenmişse listenin üstünde bir site seçici çı
 - **Kontroller (N)**: bütün kontroller kategoriye göre. Her biri geçti, kaldı ya da ölçülemedi olarak görünür. Ölçülemeyenler için nedeni yazılır.
 - **Anlık veri**: sitenin sayfalarının ötesindeki hali. Sertifika, alan adı kaydı, DNS ve sitenin önizlemesi gibi.
 - **Sorunlu sayfalar (N)**: sorunları gruplar. Kartı açınca nedeni, etkilenen adresler ve **Nasıl düzeltilir?** kutusu çıkar. Adreslerde arama yapabilirsiniz.
-- **Sayfalar (N)**: taranan her sayfa. Hızlı filtreler: **Dizine kapalı**, **Yavaş** (1 saniyeden uzun), **Alt metni eksik**, **Site haritasında yok**.
+- **Sayfalar (N)**: taranan her sayfa. Hızlı filtreler: **Dizine kapalı**, **Yavaş** (1 saniyeden uzun), **Alt metni eksik**, **Site haritasında yok**. Bir sayfanın iç bağlantı sayısına tıklarsanız **Bağlantı metinleri** penceresi açılır: **Metin** ve **Hedef sayfa** sütunlarıyla sayfanın iç bağlantılarını ve bağlantı metinlerini listeler. Metinler yeni denetimlerde sayfa başına en çok 100 iç bağlantı için kaydedilir; yalnızca simgeden oluşan bağlantılar yoktur. Eski denetimlerde kayıtlı metin olmadığından pencere bunu söyler.
 - **Dizin durumu**: Google'ın her sayfa için yanıtı. [Dizin durumu](https://seowatcher.io/kilavuz/dizin-durumu/) sayfasında anlatılır. Denetlenen site projenin Search Console mülküne ait değilse bu sekmede Google verisi gösterilmez ve ekran bunu açıklar.
 - **Hız (N)**: yalnızca hız ölçümü açıksa görünür. Ölçülemeyen sayfa varsa sayı "10/12" gibi yazılır.
 
@@ -3442,7 +3442,7 @@ Without a [PageSpeed key](https://seowatcher.io/en/docs/pagespeed-key/), speed m
 - **Checks (N)**: every check, by category. Each shows as passed, failed or not measured. For those not measured, the reason is written.
 - **Instant data**: site-level facts beyond individual pages, such as the SSL certificate, domain registration, DNS and a preview of the site.
 - **Pages with issues (N)**: groups the problems. Open a card to see the cause, the affected addresses and the **How to fix it** box. You can search the addresses.
-- **Pages (N)**: every page that was crawled. Quick filters: **Blocked from indexing**, **Slow** (more than 1 second), **Missing alt text**, **Not in sitemap**.
+- **Pages (N)**: every page that was crawled. Quick filters: **Blocked from indexing**, **Slow** (more than 1 second), **Missing alt text**, **Not in sitemap**. Click a page's internal link count to open the **Link texts** window: its internal links with their link text, in **Text** and **Target page** columns. New audits store up to 100 internal links per page; icon-only links are omitted. Older audits have no stored link texts, and the window says so.
 - **Index status**: Google's answer for each page. It is covered in its own guide. If the audited site does not belong to the project's Search Console property, this tab does not show Google data and the screen explains why.
 - **Speed (N)**: appears only if speed measurement was on. If some pages could not be measured, the number is written like "10/12".
 

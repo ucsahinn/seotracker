@@ -3,7 +3,7 @@ title: Site audit
 description: Crawl your site, check it against the audit rules and work through the findings by priority, with a score that shows what was measured.
 screen: Site denetimi
 route: /p/<proje>/audit
-updated: 2026-10-28
+updated: 2026-12-18
 ---
 
 The audit crawls your site with seowatcher's own crawler, which opens and reads pages one by one, and checks them against the [audit rules](/docs/denetim-kurallari/). You get a score, the share of checks that could be measured, and a prioritized list of findings with fix instructions. An audit that stopped early gets no score.
@@ -40,7 +40,7 @@ Without a [PageSpeed key](/docs/pagespeed-anahtari/), speed measurement covers a
 - **Checks (N)**: every check, by category. Each shows as passed, failed or not measured. For those not measured, the reason is written.
 - **Instant data**: site-level facts beyond individual pages, such as the SSL certificate, domain registration, DNS and a preview of the site.
 - **Pages with issues (N)**: groups the problems. Open a card to see the cause, the affected addresses and the **How to fix it** box. You can search the addresses.
-- **Pages (N)**: every page that was crawled. Quick filters: **Blocked from indexing**, **Slow** (more than 1 second), **Missing alt text**, **Not in sitemap**.
+- **Pages (N)**: every page that was crawled. Quick filters: **Blocked from indexing**, **Slow** (more than 1 second), **Missing alt text**, **Not in sitemap**. Click a page's internal link count to open the **Link texts** window: its internal links with their link text, in **Text** and **Target page** columns. New audits store up to 100 internal links per page; icon-only links are omitted. Older audits have no stored link texts, and the window says so.
 - **Index status**: Google's answer for each page. It is covered in its own guide. If the audited site does not belong to the project's Search Console property, this tab does not show Google data and the screen explains why.
 - **Speed (N)**: appears only if speed measurement was on. If some pages could not be measured, the number is written like "10/12".
 

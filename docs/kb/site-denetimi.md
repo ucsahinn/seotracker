@@ -3,7 +3,7 @@ title: Site denetimi
 description: Sitenizi 202 kuralla denetleyin, sorunları önem sırasıyla inceleyin. Denetim puanını, ölçüm kapsamını ve eksik verilerin anlamını öğrenin.
 screen: Site denetimi
 route: /p/<proje>/audit
-updated: 2026-10-28
+updated: 2026-12-18
 ---
 
 Uygulama sitenizi kendi tarayıcısıyla (sayfaları tek tek açıp okuyan program) gezer; kırık bağlantıları, eksik başlıkları, yavaş sayfaları ve diğer sorunları arar. Sonunda bir puan ve önem sırasına dizilmiş bir sorun listesi alırsınız. Kuralların tam listesi [Denetim kuralları](/docs/denetim-kurallari/) sayfasındadır.
@@ -42,7 +42,7 @@ Projede birden çok site denetlenmişse listenin üstünde bir site seçici çı
 - **Kontroller (N)**: bütün kontroller kategoriye göre. Her biri geçti, kaldı ya da ölçülemedi olarak görünür. Ölçülemeyenler için nedeni yazılır.
 - **Anlık veri**: sitenin sayfalarının ötesindeki hali. Sertifika, alan adı kaydı, DNS ve sitenin önizlemesi gibi.
 - **Sorunlu sayfalar (N)**: sorunları gruplar. Kartı açınca nedeni, etkilenen adresler ve **Nasıl düzeltilir?** kutusu çıkar. Adreslerde arama yapabilirsiniz.
-- **Sayfalar (N)**: taranan her sayfa. Hızlı filtreler: **Dizine kapalı**, **Yavaş** (1 saniyeden uzun), **Alt metni eksik**, **Site haritasında yok**.
+- **Sayfalar (N)**: taranan her sayfa. Hızlı filtreler: **Dizine kapalı**, **Yavaş** (1 saniyeden uzun), **Alt metni eksik**, **Site haritasında yok**. Bir sayfanın iç bağlantı sayısına tıklarsanız **Bağlantı metinleri** penceresi açılır: **Metin** ve **Hedef sayfa** sütunlarıyla sayfanın iç bağlantılarını ve bağlantı metinlerini listeler. Metinler yeni denetimlerde sayfa başına en çok 100 iç bağlantı için kaydedilir; yalnızca simgeden oluşan bağlantılar yoktur. Eski denetimlerde kayıtlı metin olmadığından pencere bunu söyler.
 - **Dizin durumu**: Google'ın her sayfa için yanıtı. [Dizin durumu](/docs/dizin-durumu/) sayfasında anlatılır. Denetlenen site projenin Search Console mülküne ait değilse bu sekmede Google verisi gösterilmez ve ekran bunu açıklar.
 - **Hız (N)**: yalnızca hız ölçümü açıksa görünür. Ölçülemeyen sayfa varsa sayı "10/12" gibi yazılır.
 

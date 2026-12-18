@@ -40,6 +40,21 @@ Her sürümde eklenen yenilikler ve düzeltmeler, en yeni sürümden başlayarak
 
 **v2.4.3 veya daha eski bir Windows kurulumunuz varsa:** Eski güncelleyici 0.x numarasını daha küçük sayıp yeni sürüm olarak görmez, bu yüzden kendiliğinden güncellenmez. En son sürümün kurulum dosyasını GitHub sürüm sayfasından bir kez elle çalıştırın. Verileriniz ve Google bağlantılarınız korunur. Sonraki güncellemeler her zamanki gibi gelir.
 
+## [Yayınlanmamış]
+
+### 🔎 Site denetimi
+
+- **Bağlantı metinleri:** Denetimin **Sayfalar** sekmesinde bir sayfanın iç bağlantı sayısına tıklayınca **Bağlantı metinleri** penceresi açılır. Metinler yeni denetimlerde sayfa başına en çok 100 iç bağlantı için kaydedilir; eski denetimlerde yoktur.
+- **Ajan aracı:** MCP `get_audit_pages` aracına isteğe bağlı `includeAnchors` girdisi eklendi; her sayfanın iç bağlantılarını metinleriyle döndürür.
+- **Denetim geçmişi:** Liste daha hızlı açılır ve karşılaştırma kararı denetimle birlikte saklanır (göç 0077). Kullanılmayan ücretli kelime verisi sütunları kaldırıldı (göç 0076). Göçler güncellemede kendiliğinden çalışır, elle bir şey yapmanız gerekmez.
+- **Daha açık hata:** Denetim başlatılırken alan adı bulunamazsa DNS hatası daha anlaşılır yazılır.
+
+### 🛠️ Düzeltmeler
+
+- Kaydedilmemiş değişikliklerle sayfadan ayrılma ve 500 sayfadan büyük tarama onayları tarayıcı kutusu yerine uygulama içi pencereyle sorulur.
+- Dizin kapsamı sayıları ve URL Denetimi kotası doğru hesaplanır.
+- PageSpeed anahtarı kaydedilince kota kartı yenilenir.
+
 ## [0.8.8] Alpha — 2026-11-12
 
 Bu giriş 0.5.0'dan 0.8.8'e kadar gelen yenilikleri ve düzeltmeleri toplar: site denetimi, pano, bildirimler ve altı dilin yanında daha doğru veriler ve daha okunaklı ekranlar.

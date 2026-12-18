@@ -3,7 +3,7 @@ title: Website-Audit
 description: Ihre Website anhand von 202 Regeln prüfen und Probleme priorisieren. Punktzahl, Messabdeckung und unvollständige Ergebnisse richtig verstehen.
 screen: Site denetimi
 route: /p/<proje>/audit
-updated: 2026-10-28
+updated: 2026-12-18
 ---
 
 Der Crawler der App öffnet Ihre Seiten nacheinander und sucht unter anderem nach defekten Links, fehlenden Titeln und langsamen Seiten. Das Ergebnis ist eine Punktzahl mit Angabe der Messabdeckung und eine nach Wichtigkeit sortierte Problemliste.
@@ -40,7 +40,7 @@ Ohne [PageSpeed-Schlüssel](/docs/pagespeed-anahtari/) misst die App höchstens 
 - **Prüfungen (N)**: alle Prüfungen nach Kategorie, jeweils als bestanden, nicht bestanden oder nicht gemessen, mit Grund.
 - **Momentaufnahme**: Angaben zur Website als Ganzes, etwa Zertifikat, Domainregistrierung, DNS und eine Vorschau.
 - **Seiten mit Problemen (N)**: die Probleme nach Art gruppiert. Jede Karte zeigt Ursache, betroffene Adressen (durchsuchbar) und **So beheben Sie das Problem**.
-- **Seiten (N)**: jede gecrawlte Seite. Schnellfilter: **Für die Indexierung gesperrt**, **Langsam** (über 1 Sekunde), **Fehlender Alternativtext**, **Nicht in der Sitemap**.
+- **Seiten (N)**: jede gecrawlte Seite. Schnellfilter: **Für die Indexierung gesperrt**, **Langsam** (über 1 Sekunde), **Fehlender Alternativtext**, **Nicht in der Sitemap**. Ein Klick auf die Zahl der internen Links einer Seite öffnet das Fenster **Linktexte** mit den Spalten **Text** und **Zielseite**. Neue Audits speichern bis zu 100 interne Links pro Seite; reine Icon-Links fehlen. Ältere Audits haben keine gespeicherten Linktexte, das Fenster weist darauf hin.
 - **Indexstatus**: Googles Antwort zu jeder Seite, beschrieben unter [Indexstatus](/docs/dizin-durumu/). Gehört die geprüfte Website nicht zur Search-Console-Property des Projekts, zeigt dieser Reiter keine Google-Daten, und der Bildschirm erklärt den Grund.
 - **Geschwindigkeit (N)**: erscheint nur, wenn die Geschwindigkeitsmessung an war. Konnten nicht alle Seiten gemessen werden, steht dort zum Beispiel „10/12“.
 

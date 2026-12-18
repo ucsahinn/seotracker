@@ -3,7 +3,7 @@ title: Audit du site
 description: Vérifier votre site avec 202 règles et traiter les problèmes par priorité. Comprendre le score, la couverture des mesures et les résultats incomplets.
 screen: Site denetimi
 route: /p/<proje>/audit
-updated: 2026-10-28
+updated: 2026-12-18
 ---
 
 L’application parcourt votre site avec son propre explorateur (un programme qui ouvre les pages une à une et les lit). Elle cherche les liens cassés, les titres manquants et les pages lentes. À la fin, vous obtenez un score et une liste de problèmes classés par importance, chacun avec la façon de le corriger. Le score montre aussi combien de vérifications ont pu être mesurées. Un audit arrêté à mi-chemin n’a pas de score.
@@ -40,7 +40,7 @@ Si vous n’avez pas de clé PageSpeed (le code gratuit que Google fournit pour 
 - **Vérifications (N)** : toutes les vérifications, par catégorie. Chacune apparaît comme réussie, échouée ou non mesurée. Pour les non mesurées, la raison est indiquée.
 - **Instantané** : le site au-delà de ses pages. Par exemple le certificat, l’enregistrement du nom de domaine, le DNS et un aperçu du site.
 - **Pages présentant des problèmes (N)** : regroupe les problèmes. Ouvrez une carte pour voir la cause, les adresses concernées et la boîte **Comment le corriger**. Vous pouvez chercher dans les adresses.
-- **Pages (N)** : chaque page explorée. Filtres rapides : **Indexation bloquée**, **Lent** (plus d’une seconde), **Texte alternatif manquant**, **Absente du sitemap**.
+- **Pages (N)** : chaque page explorée. Filtres rapides : **Indexation bloquée**, **Lent** (plus d’une seconde), **Texte alternatif manquant**, **Absente du sitemap**. Cliquez sur le nombre de liens internes d’une page pour ouvrir la fenêtre **Textes des liens** (colonnes **Texte** et **Page cible**). Les nouveaux audits enregistrent jusqu’à 100 liens internes par page ; les liens composés uniquement d’une icône sont omis. Les anciens audits n’ont pas de textes enregistrés et la fenêtre l’indique.
 - **État de l’indexation** : la réponse de Google pour chaque page. Elle est décrite dans un guide à part. Si le site audité n’appartient pas à la propriété Search Console du projet, cet onglet n’affiche pas de données Google et l’écran en explique la raison.
 - **Vitesse (N)** : n’apparaît que si la mesure de vitesse était activée. Si certaines pages n’ont pas pu être mesurées, le nombre s’écrit « 10/12 ».
 

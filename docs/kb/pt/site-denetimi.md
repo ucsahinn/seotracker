@@ -3,7 +3,7 @@ title: Auditoria do site
 description: Confira seu site com 202 regras e priorize os problemas. Entenda a pontuação da auditoria, a cobertura das medições e os resultados incompletos.
 screen: Site denetimi
 route: /p/<proje>/audit
-updated: 2026-10-28
+updated: 2026-12-18
 ---
 
 O aplicativo percorre o seu site com o seu próprio rastreador (um programa que abre e lê as páginas uma a uma). Ele procura links quebrados, títulos ausentes e páginas lentas. No fim, você recebe uma pontuação e uma lista de problemas em ordem de importância, cada um com a instrução para corrigi-lo. A pontuação mostra também quantas das verificações puderam ser medidas. Uma auditoria que parou no meio não recebe pontuação.
@@ -40,7 +40,7 @@ Se você não tem uma chave do PageSpeed (a chave gratuita que o Google fornece 
 - **Verificações (N)**: todas as verificações, por categoria. Cada uma aparece como aprovada, reprovada ou não medida. Para as não medidas, o motivo é indicado.
 - **Dados instantâneos**: o site para além das suas páginas. Coisas como o certificado, o registro do domínio, o DNS e uma prévia do site.
 - **Páginas com problemas (N)**: agrupa os problemas. Abra um cartão para ver a causa, os endereços afetados e a caixa **Como corrigir**. Dá para pesquisar nos endereços.
-- **Páginas (N)**: cada página rastreada. Filtros rápidos: **Indexação bloqueada**, **Lento** (mais de 1 segundo), **Texto alternativo ausente**, **Não está no sitemap**.
+- **Páginas (N)**: cada página rastreada. Filtros rápidos: **Indexação bloqueada**, **Lento** (mais de 1 segundo), **Texto alternativo ausente**, **Não está no sitemap**. Clique na contagem de links internos de uma página para abrir a janela **Textos dos links**, com as colunas **Texto** e **Página de destino**. Auditorias novas guardam até 100 links internos por página; links só com ícone são omitidos. Auditorias antigas não têm textos guardados e a janela avisa.
 - **Status de indexação**: a resposta do Google para cada página. Ela é explicada em um guia próprio. Se o site auditado não pertence à propriedade do Search Console do projeto, esta guia não mostra dados do Google e a tela explica o motivo.
 - **Velocidade (N)**: só aparece se a medição de velocidade estava ligada. Se algumas páginas não puderam ser medidas, o número aparece como "10/12".
 
