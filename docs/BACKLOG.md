@@ -412,3 +412,7 @@ Açık kalanlar:
   4.487/4.487 anahtarı doğruladı. Taslak ve büyük tarama pencerelerinde
   düğmeler telefonda alt alta diziliyor. Chrome'da taslak penceresinin
   düğmeleri altı dilde 320, 390 ve 1366 piksel genişlikte ekrana sığdı.
+- **Başarı simgesi kontrastı (hesaplandı):** `--ink-success` base-100 üzerinde
+  açık temada 7,56:1, koyu temada 9,54:1 (tema değerlerinden OKLCH→sRGB ile;
+  tarayıcıda ekran ölçümü yapılmadı). Simge için 3:1, metin için 4,5:1 eşiği
+  ikisinde de aşılıyor.
