@@ -1141,4 +1141,11 @@ export const deAudit: Catalog = {
   Metin: "Text",
   "{count} site içi bağlantının metinlerini göster":
     "Linktexte von {count} internen Links anzeigen",
+  "Kontrol edilen {checked} sayfanın {count} tanesinde Google başka bir adresi asıl saydı. Bu sayfaların canonical etiketini ve iç bağlantılarını kontrol edin.":
+    "Von den {checked} geprüften Seiten hat Google bei {count} eine andere Adresse als Original gewählt. Prüfen Sie das Canonical-Tag und die internen Links dieser Seiten.",
+  "Son kontrol {date} tarihinde yapıldı.": "Zuletzt am {date} geprüft.",
+  "Bu denetimdeki sayfalar henüz Google'a sorulmadı.":
+    "Die Seiten dieses Audits wurden noch nicht bei Google abgefragt.",
+  "Son kontrol başarısız oldu: GitHub'a ulaşılamadı. Güncel sürüm doğrulanamadı.":
+    "Die letzte Prüfung ist fehlgeschlagen: GitHub war nicht erreichbar. Die neueste Version konnte nicht bestätigt werden.",
 };

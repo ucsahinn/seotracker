@@ -49,7 +49,11 @@ export function PageSpeedKeySection() {
       setKey("");
       setKeyRevision((value) => value + 1);
       setEditing(false);
-      await queryClient.invalidateQueries({ queryKey: STATUS_KEY });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: STATUS_KEY }),
+        // The key changes the PageSpeed quota meters of every project.
+        queryClient.invalidateQueries({ queryKey: ["quotaStatus"] }),
+      ]);
       toast.success(t("PageSpeed anahtarı kaydedildi"));
     },
     onError: (error) =>
@@ -70,7 +74,10 @@ export function PageSpeedKeySection() {
       setKeyRevision((value) => value + 1);
       setEditing(false);
       setConfirmingClear(false);
-      await queryClient.invalidateQueries({ queryKey: STATUS_KEY });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: STATUS_KEY }),
+        queryClient.invalidateQueries({ queryKey: ["quotaStatus"] }),
+      ]);
       toast.success(t("PageSpeed anahtarı silindi"));
     },
     onError: (error) => {

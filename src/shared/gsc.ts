@@ -1,6 +1,10 @@
 /** Better Auth providerId for the incremental Google Search Console connection.
  *  Kept in `shared` so both server (auth config, GSC client) and client (connect
  *  button) can reference it without importing the server-only auth config. */
+/** Google allows 2000 URL Inspection calls per property per day. Shared so
+ *  the server's quota ledger and the screens that quote it cannot disagree. */
+export const GSC_DAILY_INSPECTION_LIMIT = 2000;
+
 export const GSC_OAUTH_PROVIDER_ID = "google-search-console";
 
 export const GSC_OAUTH_SCOPES = [

@@ -400,8 +400,10 @@ async function remove(auditId: string, projectId: string) {
     await deleteAuditPayloads(projectId, auditId);
   } catch (error) {
     console.error(`Failed to delete Lighthouse payloads of ${auditId}:`, error);
+    // Not INTERNAL_ERROR: that code is stripped to a bare id before it reaches
+    // the client, and this sentence tells the user the audit is still there.
     throw new AppError(
-      "INTERNAL_ERROR",
+      "UPSTREAM_UNAVAILABLE",
       t(
         "Denetimin Lighthouse çıktıları silinemedi; denetim silinmedi. Lütfen tekrar deneyin.",
       ),

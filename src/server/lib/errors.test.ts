@@ -45,6 +45,14 @@ describe("toClientError", () => {
     expect(error.message).toBe("AUTH_CONFIG_MISSING");
   });
 
+  it("keeps the specific CRAWL_TARGET_BLOCKED reason", () => {
+    const error = toClientError(
+      new AppError("CRAWL_TARGET_BLOCKED", "Alan adı çözümlenemedi."),
+    );
+
+    expect(error.message).toBe("CRAWL_TARGET_BLOCKED: Alan adı çözümlenemedi.");
+  });
+
   it.each(["CONFLICT", "VALIDATION_ERROR"] as const)(
     "keeps the hand-written %s message",
     (code) => {

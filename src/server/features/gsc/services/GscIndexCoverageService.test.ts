@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   inspectAndRecord,
+  refreshIndexCoverage,
   inspectionsInLastDay,
 } from "./GscIndexCoverageService";
 
@@ -73,6 +74,39 @@ beforeEach(() => {
       "INSERT INTO gsc_connections (id, project_id, organization_id, site_url, connected_by_user_id) VALUES ('c1', 'p1', 'o1', ?, 'u1')",
     )
     .run(SITE);
+});
+
+describe("refreshIndexCoverage", () => {
+  it("reports what was reserved, not the batch size, when a page is off the property", async () => {
+    const now = new Date("2026-06-01T10:00:00.000Z");
+    testDb.database
+      .prepare(
+        "INSERT INTO audits (id, project_id, started_by_user_id, start_url) VALUES ('a1', 'p1', 'u1', ?)",
+      )
+      .run(URL_A);
+    for (const [id, url] of [
+      ["pg1", URL_A],
+      ["pg2", "https://not-this-site.test/page"],
+    ])
+      testDb.database
+        .prepare(
+          "INSERT INTO audit_pages (id, audit_id, url) VALUES (?, 'a1', ?)",
+        )
+        .run(id, url);
+    inspectUrls.mockResolvedValueOnce(answer(URL_A, "PASS"));
+
+    const result = await refreshIndexCoverage({
+      projectId: "p1",
+      auditId: "a1",
+      now,
+    });
+
+    expect(result).toEqual({
+      inspected: 1,
+      remaining: 0,
+      quotaRemaining: 1999,
+    });
+  });
 });
 
 describe("inspectAndRecord", () => {

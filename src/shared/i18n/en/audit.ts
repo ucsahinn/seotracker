@@ -2385,4 +2385,11 @@ export const enAudit: Catalog = {
   Metin: "Text",
   "{count} site içi bağlantının metinlerini göster":
     "Show the link texts of {count} internal links",
+  "Kontrol edilen {checked} sayfanın {count} tanesinde Google başka bir adresi asıl saydı. Bu sayfaların canonical etiketini ve iç bağlantılarını kontrol edin.":
+    "Of the {checked} pages checked, Google chose a different address as the original for {count}. Check the canonical tag and internal links of those pages.",
+  "Son kontrol {date} tarihinde yapıldı.": "Last checked on {date}.",
+  "Bu denetimdeki sayfalar henüz Google'a sorulmadı.":
+    "The pages in this audit have not been checked with Google yet.",
+  "Son kontrol başarısız oldu: GitHub'a ulaşılamadı. Güncel sürüm doğrulanamadı.":
+    "The last check failed: GitHub could not be reached. The latest version could not be verified.",
 };

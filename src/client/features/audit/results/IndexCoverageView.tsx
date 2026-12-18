@@ -1,5 +1,6 @@
 import { QuotaCard } from "@/client/features/quotas/QuotaCard";
 import { FactStrip } from "@/client/components/FactStrip";
+import { GSC_DAILY_INSPECTION_LIMIT } from "@/shared/gsc";
 import { t } from "@/shared/i18n";
 import { ProgressBar } from "@/client/components/ProgressBar";
 import { notify } from "@/client/features/notifications/notify";
@@ -103,7 +104,6 @@ export function IndexCoverageView({
         );
         return;
       }
-      await queryClient.invalidateQueries({ queryKey });
       if (result.inspected === 0) {
         /*
          * Nothing was asked. The button is disabled while `due === 0`, so a
@@ -115,7 +115,10 @@ export function IndexCoverageView({
           toast.error(
             t(
               "Google'ın günlük {limit} adres sınırı doldu. {count} sayfa sırada, sınır birkaç saat içinde yenilenir.",
-              { limit: formatNumber(2000), count: result.remaining },
+              {
+                limit: formatNumber(GSC_DAILY_INSPECTION_LIMIT),
+                count: result.remaining,
+              },
             ),
           );
         } else {
@@ -153,9 +156,14 @@ export function IndexCoverageView({
           t("Google'daki durum sorulamadı. Birazdan tekrar deneyin."),
         ),
       ),
-    // URL Inspection spends the daily quota whether or not the call succeeds.
+    // URL Inspection spends the daily quota whether or not the call succeeds,
+    // and answers already received are saved before an error is rethrown, so
+    // the table must refetch after a failure too.
     onSettled: () =>
-      queryClient.invalidateQueries({ queryKey: ["quotaStatus", projectId] }),
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey }),
+        queryClient.invalidateQueries({ queryKey: ["quotaStatus", projectId] }),
+      ]),
   });
 
   const data = coverage.data;
@@ -236,8 +244,11 @@ export function IndexCoverageView({
             <p>
               {data.canonicalMismatches > 0
                 ? t(
-                    "Kontrol edilen {checked} sayfa içinde. Google başka bir adresi asıl saydı: bu sayfaların canonical etiketini ve iç bağlantılarını kontrol edin.",
-                    { checked: formatNumber(data.asked) },
+                    "Kontrol edilen {checked} sayfanın {count} tanesinde Google başka bir adresi asıl saydı. Bu sayfaların canonical etiketini ve iç bağlantılarını kontrol edin.",
+                    {
+                      checked: formatNumber(data.asked),
+                      count: formatNumber(data.canonicalMismatches),
+                    },
                   )
                 : t(
                     "Kontrol edilen {checked} sayfanın hiçbirinde Google başka bir adresi asıl saymadı.",
@@ -246,17 +257,16 @@ export function IndexCoverageView({
             </p>
             <p>
               {data.lastCheckedAt
-                ? t(
-                    "Bu denetimin Google'a sorulmamış sayfaları. Son kontrol {date}",
-                    { date: formatDateTime(data.lastCheckedAt) },
-                  )
-                : t("Bu denetimin Google'a sorulmamış sayfaları.")}
+                ? t("Son kontrol {date} tarihinde yapıldı.", {
+                    date: formatDateTime(data.lastCheckedAt),
+                  })
+                : t("Bu denetimdeki sayfalar henüz Google'a sorulmadı.")}
             </p>
             <p>
               {t(
                 "Google günde en çok {limit} adres sormanıza izin verir. Her seferde {batch} sayfa kontrol edilir. Önce hiç sorulmamış olanlara, sonra Google'ın dizine almadıklarına bakılır.",
                 {
-                  limit: formatNumber(2000),
+                  limit: formatNumber(GSC_DAILY_INSPECTION_LIMIT),
                   batch: formatNumber(INSPECT_BATCH),
                 },
               )}

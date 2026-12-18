@@ -69,8 +69,10 @@ export function PageAnchorsModal({
             <tbody>
               {query.data.map((row) => (
                 <tr key={row.targetUrl}>
-                  <td className="max-w-[240px] break-words">{row.anchor}</td>
-                  <td className="max-w-[280px]">
+                  <td className="max-w-[9rem] break-words sm:max-w-[240px]">
+                    {row.anchor}
+                  </td>
+                  <td className="max-w-[9rem] sm:max-w-[280px]">
                     <UrlCell
                       url={row.targetUrl}
                       label={row.targetUrl}

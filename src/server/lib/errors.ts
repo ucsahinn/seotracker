@@ -253,6 +253,8 @@ const CLIENT_DETAIL_ERROR_CODES = new Set<ErrorCode>([
   // googleAppError above; a bare code still falls back to the generic copy.
   "RATE_LIMITED",
   "UPSTREAM_UNAVAILABLE",
+  // url-policy.ts throws hand-written DNS/host explanations with this code.
+  "CRAWL_TARGET_BLOCKED",
 ]);
 
 export function toClientError(error: unknown): Error {

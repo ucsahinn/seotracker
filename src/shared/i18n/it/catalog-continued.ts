@@ -1156,4 +1156,11 @@ export const itCatalogContinued: Catalog = {
     "Porta: {actual} (configurata: {configured})",
   "seowatcher bu sefer {actual} numarasında çalışıyor çünkü {configured} başka bir program tarafından kullanılıyor (ör. eski bir Docker kopyası). Google bağlantısı {configured} için ayarlandı; o programı kapatıp seowatcher'ı yeniden başlatın.":
     "Questa volta seowatcher è in esecuzione su {actual} perché un altro programma usa {configured} (ad es. una vecchia copia Docker). L'accesso a Google è configurato per {configured}; chiudi quel programma e riavvia seowatcher.",
+  "Kontrol edilen {checked} sayfanın {count} tanesinde Google başka bir adresi asıl saydı. Bu sayfaların canonical etiketini ve iç bağlantılarını kontrol edin.":
+    "Delle {checked} pagine controllate, per {count} Google ha scelto un altro indirizzo come originale. Controlla il tag canonical e i link interni di quelle pagine.",
+  "Son kontrol {date} tarihinde yapıldı.": "Ultimo controllo il {date}.",
+  "Bu denetimdeki sayfalar henüz Google'a sorulmadı.":
+    "Le pagine di questo audit non sono ancora state controllate su Google.",
+  "Son kontrol başarısız oldu: GitHub'a ulaşılamadı. Güncel sürüm doğrulanamadı.":
+    "L'ultimo controllo non è riuscito: GitHub non è raggiungibile. Non è stato possibile verificare la versione più recente.",
 };

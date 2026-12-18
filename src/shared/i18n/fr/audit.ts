@@ -1145,4 +1145,11 @@ export const frAudit: Catalog = {
   Metin: "Texte",
   "{count} site içi bağlantının metinlerini göster":
     "Afficher les textes de {count} liens internes",
+  "Kontrol edilen {checked} sayfanın {count} tanesinde Google başka bir adresi asıl saydı. Bu sayfaların canonical etiketini ve iç bağlantılarını kontrol edin.":
+    "Sur les {checked} pages vérifiées, Google a choisi une autre adresse comme originale pour {count} d'entre elles. Vérifiez la balise canonical et les liens internes de ces pages.",
+  "Son kontrol {date} tarihinde yapıldı.": "Dernière vérification le {date}.",
+  "Bu denetimdeki sayfalar henüz Google'a sorulmadı.":
+    "Les pages de cet audit n'ont pas encore été vérifiées auprès de Google.",
+  "Son kontrol başarısız oldu: GitHub'a ulaşılamadı. Güncel sürüm doğrulanamadı.":
+    "La dernière vérification a échoué : GitHub est inaccessible. La dernière version n'a pas pu être confirmée.",
 };

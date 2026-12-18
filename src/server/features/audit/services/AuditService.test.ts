@@ -160,7 +160,7 @@ describe("AuditService.remove", () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
 
     await expect(AuditService.remove("a1", "p")).rejects.toMatchObject({
-      code: "INTERNAL_ERROR",
+      code: "UPSTREAM_UNAVAILABLE",
     });
     expect(mocks.deleteAuditForProject).not.toHaveBeenCalled();
   });

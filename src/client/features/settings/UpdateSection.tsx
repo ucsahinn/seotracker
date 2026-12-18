@@ -227,18 +227,22 @@ export function UpdateSection({ version }: { version: string }) {
 
       {status?.outcome === "error" && status.reason !== "rate_limited" ? (
         <p role="alert" className="text-sm text-[var(--ink-warning)]">
-          {status.lastSuccessAt
+          {status.latestVersion === null
             ? t(
-                "Son kontrol başarısız oldu: GitHub'a ulaşılamadı. Son bilinen sürüm {version} (son başarılı kontrol: {date}); güncel olup olmadığı doğrulanamadı.",
-                {
-                  version: status.latestVersion ?? "",
-                  date: formatDateTime(status.lastSuccessAt),
-                },
+                "Son kontrol başarısız oldu: GitHub'a ulaşılamadı. Güncel sürüm doğrulanamadı.",
               )
-            : t(
-                "Son kontrol başarısız oldu: GitHub'a ulaşılamadı. Son bilinen sürüm {version}; güncel olup olmadığı doğrulanamadı.",
-                { version: status.latestVersion ?? "" },
-              )}
+            : status.lastSuccessAt
+              ? t(
+                  "Son kontrol başarısız oldu: GitHub'a ulaşılamadı. Son bilinen sürüm {version} (son başarılı kontrol: {date}); güncel olup olmadığı doğrulanamadı.",
+                  {
+                    version: status.latestVersion,
+                    date: formatDateTime(status.lastSuccessAt),
+                  },
+                )
+              : t(
+                  "Son kontrol başarısız oldu: GitHub'a ulaşılamadı. Son bilinen sürüm {version}; güncel olup olmadığı doğrulanamadı.",
+                  { version: status.latestVersion },
+                )}
         </p>
       ) : null}
 

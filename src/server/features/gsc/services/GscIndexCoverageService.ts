@@ -442,7 +442,9 @@ export async function refreshIndexCoverage(input: {
    * already stored in Turkish pass through it unchanged and stay readable;
    * they simply produce no finding until they are inspected again.
    */
-  await inspectAndRecord({
+  // Off-property URLs are skipped without a reservation, so the batch size
+  // is not what was spent; report what inspectAndRecord actually reserved.
+  const recorded = await inspectAndRecord({
     projectId: input.projectId,
     urls: batch,
     languageCode: "en",
@@ -450,8 +452,8 @@ export async function refreshIndexCoverage(input: {
   });
 
   return {
-    inspected: batch.length,
+    inspected: recorded.requested,
     remaining,
-    quotaRemaining: Math.max(budget - batch.length, 0),
+    quotaRemaining: recorded.quotaRemaining,
   };
 }

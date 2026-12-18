@@ -259,6 +259,8 @@ function useLaunchMutations({
         "audit-results",
         "audit-crawl-progress",
         "indexCoverage",
+        "audit-page-anchors",
+        "audit-insights",
       ]) {
         queryClient.removeQueries({ queryKey: [key, projectId, auditId] });
       }

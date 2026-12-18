@@ -7,9 +7,10 @@
  */
 
 import { sort } from "remeda";
+import { GSC_DAILY_INSPECTION_LIMIT } from "@/shared/gsc";
 
 /** Google allows 2000 inspections per property per day. */
-export const DAILY_QUOTA = 2000;
+export const DAILY_QUOTA = GSC_DAILY_INSPECTION_LIMIT;
 /** One call is roughly a second, so a batch has to stay under a page load. */
 const MAX_PER_RUN = 25;
 /** Google re-crawls on its own schedule; a fresher check tells you nothing new. */

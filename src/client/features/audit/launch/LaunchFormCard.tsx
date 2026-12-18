@@ -313,6 +313,7 @@ function LaunchErrors({ launchForm }: Pick<Props, "launchForm">) {
           return urlError ? (
             <p
               id="launch-url-error"
+              role="alert"
               className="text-sm text-[var(--ink-error)]"
             >
               {urlError}

@@ -262,7 +262,10 @@ export function GoogleServiceAccountSection() {
       <ServiceAccountInstructions stored={stored} />
 
       {showForm ? (
-        <div className="space-y-1.5">
+        <form
+          className="space-y-1.5"
+          onSubmit={submitWith(() => save.mutate())}
+        >
           <label
             className="block text-sm font-medium"
             htmlFor="service-account-key"
@@ -336,10 +339,9 @@ export function GoogleServiceAccountSection() {
           ) : null}
           <div className="flex gap-2 pt-3.5">
             <button
-              type="button"
+              type="submit"
               className="btn btn-primary btn-sm"
               disabled={(!hasFile && keyJson.trim() === "") || save.isPending}
-              onClick={() => save.mutate()}
             >
               {t("Kaydet")}
             </button>
@@ -366,7 +368,7 @@ export function GoogleServiceAccountSection() {
               "Anahtar sunucuda şifrelenir ve bir daha tarayıcıya gönderilmez.",
             )}
           </p>
-        </div>
+        </form>
       ) : null}
       {confirmingClear ? (
         <ConfirmDeleteModal
@@ -389,6 +391,14 @@ export function GoogleServiceAccountSection() {
  * letters on a phone; this offers a line break only before "@" and after each
  * "." so it wraps at its natural seams.
  */
+/** Enter in the form submits; a disabled submit button blocks it when empty. */
+function submitWith(action: () => void) {
+  return (event: React.FormEvent) => {
+    event.preventDefault();
+    action();
+  };
+}
+
 function BreakableEmail({ email }: { email: string }) {
   return email.split(/(?=@)|(?<=\.)/).map((part, index) => (
     <React.Fragment key={index}>
