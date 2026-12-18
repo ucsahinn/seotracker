@@ -65,6 +65,21 @@ pnpm dev:agents
 
 When using a git worktree, [portless](https://github.com/vercel-labs/portless) prefixes the branch name, for example `http://feature-name.seotracker.localhost:1355`.
 
+## Running the checks
+
+Run `pnpm run ci:check` and `pnpm test` from the repository root. The site
+updater tests run the embedded preflight with Python 3 (`python` on Windows,
+`python3` elsewhere) and the rollback logic with Bash. Both must be on PATH.
+
+If PowerShell reports `spawnSync bash ENOENT` and Git for Windows is installed
+in its default location, add its Bash directory for the current session and
+rerun the affected tests.
+
+```powershell
+$env:Path += ";$env:ProgramFiles\Git\bin"
+pnpm.cmd exec vitest run scripts/site-updater.test.ts
+```
+
 ## BadSEO
 
 The audit test site (`badseo/`) is a separate pnpm project with its own

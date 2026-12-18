@@ -11,6 +11,30 @@ import { formatDateTime } from "@/client/lib/format";
 import type { ReportListItem } from "@/serverFunctions/reports";
 import { t } from "@/shared/i18n";
 import { siteHost } from "@/client/features/audit/launch/auditDelta";
+import { gscPropertyCoversHost, gscPropertyHost } from "@/shared/gscProperty";
+
+// Only a server-stamped, project-scoped identity can establish the property.
+// Older and unrecognized formats must keep the unverified-source warning.
+function searchProperty(report: ReportListItem): string | null {
+  if (
+    report.nativeKind !== "search-performance-export" ||
+    !report.nativeIdentity
+  )
+    return null;
+  try {
+    const key: unknown = JSON.parse(report.nativeIdentity);
+    if (
+      Array.isArray(key) &&
+      key[0] === "native-search-v1" &&
+      key[1] === report.projectId &&
+      typeof key[2] === "string"
+    )
+      return key[2];
+  } catch {
+    return null;
+  }
+  return null;
+}
 
 export function ReportsSummarySkeleton() {
   return (
@@ -37,11 +61,20 @@ export function ReportsSummary({
     | null;
 }) {
   if (!latest) return null;
-  const source = latest.sourceUrl ? siteHost(latest.sourceUrl) : null;
+  const property = searchProperty(latest);
+  const source = latest.sourceUrl
+    ? siteHost(latest.sourceUrl)
+    : gscPropertyHost(property);
   const activeSite = projectDomain ?? latest.projectDomain;
   const projectSite = activeSite ? siteHost(activeSite) : null;
-  const mismatch = source && projectSite && source !== projectSite;
+  const mismatch =
+    source &&
+    projectSite &&
+    (property
+      ? !gscPropertyCoversHost(property, projectSite)
+      : source !== projectSite);
   const legacy = reportKind(latest) === UNKNOWN_APP_KIND;
+  const searchReport = latest.nativeKind === "search-performance-export";
   return (
     <section
       className="space-y-4 rounded-box border border-[var(--hairline)] bg-base-100 p-5"
@@ -155,11 +188,15 @@ export function ReportsSummary({
           label={t("HTML olarak indir")}
         />
         <Link
-          to="/p/$projectId/audit"
+          to={
+            searchReport
+              ? "/p/$projectId/search-performance"
+              : "/p/$projectId/audit"
+          }
           params={{ projectId }}
           className="btn btn-ghost btn-sm min-h-11"
         >
-          {t("Site denetimlerini aç")}
+          {searchReport ? t("Arama performansı") : t("Site denetimlerini aç")}
         </Link>
       </div>
     </section>

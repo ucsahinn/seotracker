@@ -91,10 +91,36 @@ describe("reportFilename", () => {
     expect(reportFilename("///", date)).toBe("rapor-2026-09-28.html");
     expect(reportFilename("   ", date)).toBe("rapor-2026-09-28.html");
   });
+
+  it("fits the date and extension in a 255-byte filename without splitting emoji", () => {
+    const name = reportFilename("👩‍💻".repeat(80), date);
+    expect(new TextEncoder().encode(name).length).toBeLessThanOrEqual(255);
+    expect(name).toMatch(/^(?:👩‍💻)+-2026-09-28\.html$/);
+  });
 });
 
 afterEach(() => vi.unstubAllGlobals());
 describe("download recovery", () => {
+  it.each([
+    [200, "application/json", "{}"],
+    [200, "text/html", "  "],
+    [206, "text/html", "<html>"],
+  ])(
+    "rejects incomplete or non-report responses (%s %s)",
+    async (status, type, body) => {
+      vi.stubGlobal(
+        "fetch",
+        vi
+          .fn()
+          .mockResolvedValue(
+            new Response(body, { status, headers: { "Content-Type": type } }),
+          ),
+      );
+      await expect(downloadReport("id", "report.html")).rejects.toThrow(
+        "Rapor sunucusu",
+      );
+    },
+  );
   it.each([
     [404, "Rapor bulunamadı"],
     [401, "erişimi doğrulanamadı"],

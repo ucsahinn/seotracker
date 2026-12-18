@@ -277,6 +277,19 @@ export function buildAuditReportHtml(
     .join(" ");
 
   let caps: ReportCaps = { ...DEFAULT_CAPS, issueTypes: groups.length };
+  // The TOC and each issue heading both print the title. If even those
+  // strings cannot fit, skip the expensive renders that retain all types.
+  const titleBytes = groups.reduce(
+    (sum, group) => sum + group.title.length * 2,
+    0,
+  );
+  if (titleBytes > BYTE_BUDGET) {
+    while (caps.issueTypes === groups.length) {
+      const next = shrink(caps);
+      if (!next) break;
+      caps = next;
+    }
+  }
   let html = "";
   for (;;) {
     html = page(title, host, stamp, renderBody(ctx, caps));

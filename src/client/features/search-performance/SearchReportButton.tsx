@@ -22,11 +22,13 @@ export function SearchReportButton({
   projectId,
   filters,
   window,
+  pinned = false,
   disabled = false,
 }: {
   projectId: string;
   filters: SearchPerformanceViewFilters;
   window: { startDate: string; endDate: string };
+  pinned?: boolean;
   disabled?: boolean;
 }) {
   const queryClient = useQueryClient();
@@ -39,6 +41,7 @@ export function SearchReportButton({
         data: {
           projectId,
           ...filters,
+          pinned,
           window: { startDate: window.startDate, endDate: window.endDate },
         },
       }),
@@ -73,7 +76,7 @@ export function SearchReportButton({
       {flash === "pending" ? (
         <Loader2 className="size-4 animate-spin" />
       ) : flash === "done" ? (
-        <CheckCircle2 className="enter size-4 text-success" />
+        <CheckCircle2 className="enter size-4 text-[var(--ink-success)]" />
       ) : (
         <FileDown className="size-4" />
       )}

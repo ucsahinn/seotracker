@@ -2,7 +2,9 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { useState } from "react";
 import { DraftGuard, useDirtyDraft } from "./DraftGuard";
-const blocker = vi.hoisted(() => vi.fn());
+const blocker = vi.hoisted(() =>
+  vi.fn((_options: object) => ({ status: "idle" })),
+);
 vi.mock("@tanstack/react-router", () => ({ useBlocker: blocker }));
 function Editor() {
   const [dirty, setDirty] = useState(false);

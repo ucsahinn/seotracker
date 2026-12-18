@@ -75,7 +75,7 @@ it("lets an active user submit a poll response and updates the live results", as
   fetchAnnouncements.mockResolvedValue([announcement]);
   renderPage([announcement]);
 
-  fireEvent.click(screen.getByRole("button", { name: "Mobil 0%" }));
+  fireEvent.click(screen.getByRole("button", { name: "Mobil %0" }));
 
   await waitFor(() =>
     expect(submitResponse).toHaveBeenCalledWith({
@@ -118,7 +118,7 @@ it("labels poll result bars with their option for assistive technology", () => {
   fetchAnnouncements.mockResolvedValue([announcement]);
   renderPage([announcement]);
 
-  expect(screen.getByRole("progressbar", { name: "Mobil: 100%" })).toBeTruthy();
+  expect(screen.getByRole("progressbar", { name: "Mobil: %100" })).toBeTruthy();
 });
 
 it("submits a written answer and explains the saved browser key", async () => {

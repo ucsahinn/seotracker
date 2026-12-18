@@ -113,6 +113,15 @@ export const frApp: Catalog = {
     "Impossible d'actualiser l'installation ; le dernier état reçu est affiché. Réessayez.",
   "Kaydedilmemiş değişiklikleriniz var. Bu sayfadan ayrılmak istiyor musunuz?":
     "Vous avez des modifications non enregistrées. Voulez-vous quitter cette page ?",
+  "Kaydedilmemiş değişiklikler": "Modifications non enregistrées",
+  "Sayfada kal": "Rester sur la page",
+  "Büyük tarama": "Exploration de grande ampleur",
+  "Bağlantı bilgisi okunamadı":
+    "Impossible de lire les informations de connexion",
+  "Bağlantı bilgisi okunamadı, yeniden dene":
+    "Impossible de lire les informations de connexion. Réessayer",
+  "Taramayı başlat": "Lancer l’exploration",
+  "Değişiklikleri at ve ayrıl": "Ignorer les modifications et quitter",
   "İstemi kopyalayıp Claude Code ya da Codex'e yapıştırın. Bu istem ajandan kaydetmeden önce onayınızı istemesini ister. Araç çağrıları bilgiyi hemen kaydedebilir; onay davranışı ajanınıza bağlıdır.":
     "Copiez l'instruction et collez-la dans Claude Code ou Codex. Elle demande à l'agent d'obtenir votre accord avant d'enregistrer. Les appels d'outils peuvent enregistrer les informations immédiatement ; la demande d'accord dépend de votre agent.",
   "İstemi kopyalayıp ajana yapıştırın. Bu istem ajandan mevcut notları gözden geçirmesini ve kaydetmeden önce onayınızı istemesini ister. Uygulama araçları ayrıca bir onay kapısı uygulamaz.":

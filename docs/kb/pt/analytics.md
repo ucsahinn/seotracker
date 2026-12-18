@@ -3,7 +3,7 @@ title: Compreender os dados do Analytics
 description: Como ler sessões, engajamento, eventos principais e receita do GA4 do site, verificar a medição e exportar as linhas necessárias.
 screen: Analytics
 route: /p/<proje>/analytics
-updated: 2026-10-27
+updated: 2026-10-28
 ---
 
 A tela **Analytics** lê a propriedade do GA4 conectada ao projeto. No topo fica um resumo de sessões, taxa de engajamento, eventos principais e receita de compras. Abaixo, o seletor de relatórios oferece **Páginas de destino**, **Páginas e telas**, **Aquisição de tráfego**, **Eventos principais**, **E-commerce**, **Pesquisa no site**, **Público** e **Status da medição**. As notas sobre como ler os números ficam na seção recolhida **Compreender os dados do Analytics**; escopo, datas e avisos permanecem sempre visíveis.

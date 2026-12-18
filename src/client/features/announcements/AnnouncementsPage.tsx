@@ -3,7 +3,7 @@ import { Megaphone, RefreshCw } from "lucide-react";
 import { EmptyState } from "@/client/components/EmptyState";
 import { PageHeader, PageShell } from "@/client/components/PageShell";
 import { markNotificationsReadByDedupeKeys } from "@/client/features/notifications/store";
-import { formatDateTime } from "@/shared/format";
+import { formatDateTime, formatPercent } from "@/shared/format";
 import { t, useLocale, type Locale } from "@/shared/i18n";
 import {
   getAnnouncementText,
@@ -218,13 +218,13 @@ function AnnouncementCard({
                   <span>
                     {locale === "tr" ? option.label_tr : option.label_en}
                   </span>
-                  <span>{percent}%</span>
+                  <span>{formatPercent(percent / 100, 0)}</span>
                 </button>
                 <progress
                   className="progress progress-primary mt-1 h-1.5 w-full"
                   value={percent}
                   max={100}
-                  aria-label={`${locale === "tr" ? option.label_tr : option.label_en}: ${percent}%`}
+                  aria-label={`${locale === "tr" ? option.label_tr : option.label_en}: ${formatPercent(percent / 100, 0)}`}
                 />
               </div>
             );

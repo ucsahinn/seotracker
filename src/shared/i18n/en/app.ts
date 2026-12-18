@@ -791,6 +791,14 @@ export const enApp: Catalog = {
     "Could not refresh installation status; showing the last result. Try again.",
   "Kaydedilmemiş değişiklikleriniz var. Bu sayfadan ayrılmak istiyor musunuz?":
     "You have unsaved changes. Do you want to leave this page?",
+  "Kaydedilmemiş değişiklikler": "Unsaved changes",
+  "Sayfada kal": "Stay on page",
+  "Büyük tarama": "Large crawl",
+  "Bağlantı bilgisi okunamadı": "Could not read the connection details",
+  "Bağlantı bilgisi okunamadı, yeniden dene":
+    "Could not read the connection details, try again",
+  "Taramayı başlat": "Start crawl",
+  "Değişiklikleri at ve ayrıl": "Discard changes and leave",
   "İstemi kopyalayıp Claude Code ya da Codex'e yapıştırın. Bu istem ajandan kaydetmeden önce onayınızı istemesini ister. Araç çağrıları bilgiyi hemen kaydedebilir; onay davranışı ajanınıza bağlıdır.":
     "Copy the prompt and paste it into Claude Code or Codex. It asks the agent to seek your approval before saving. Tool calls can save information immediately; approval behavior depends on your agent.",
   "İstemi kopyalayıp ajana yapıştırın. Bu istem ajandan mevcut notları gözden geçirmesini ve kaydetmeden önce onayınızı istemesini ister. Uygulama araçları ayrıca bir onay kapısı uygulamaz.":

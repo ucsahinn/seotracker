@@ -3,7 +3,7 @@ title: Analytics-Daten verstehen
 description: Analytics zeigt gemessene Besuche, Interaktionen und Schlüsselereignisse Ihrer GA4-Property neben den Suchdaten des Projekts.
 screen: Analytics
 route: /p/<proje>/analytics
-updated: 2026-10-27
+updated: 2026-10-28
 ---
 
 Die Berichtsauswahl umfasst Einstiegsseiten, Seiten, Akquisition, Schlüsselereignisse, E-Commerce, interne Suche, Zielgruppen und **Messzustand**. Alle Zahlen stammen aus der Google-Analytics-4-Property, die Sie dem Projekt zugeordnet haben.

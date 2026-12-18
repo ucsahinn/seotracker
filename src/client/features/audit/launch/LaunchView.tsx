@@ -6,7 +6,8 @@ import { QuotaCard } from "@/client/features/quotas/QuotaCard";
 import { AuditHistorySection } from "@/client/features/audit/launch/AuditHistorySection";
 import { LaunchFormCard } from "@/client/features/audit/launch/LaunchFormCard";
 import { useLaunchController } from "@/client/features/audit/launch/useLaunchController";
-import { formatDateTime } from "@/client/lib/format";
+import { Modal } from "@/client/components/Modal";
+import { formatDateTime, formatNumber } from "@/client/lib/format";
 import { t } from "@/shared/i18n";
 
 type LaunchViewProps = {
@@ -46,6 +47,13 @@ export function LaunchView({ projectId, onAuditStarted }: LaunchViewProps) {
           </PageActions>
         }
       />
+
+      {controller.largeCrawl ? (
+        <LargeCrawlConfirm
+          pages={controller.largeCrawl.pages}
+          onAnswer={controller.largeCrawl.resolve}
+        />
+      ) : null}
 
       <LaunchFormCard
         launchForm={controller.launchForm}
@@ -102,5 +110,42 @@ export function LaunchView({ projectId, onAuditStarted }: LaunchViewProps) {
         />
       ) : null}
     </PageShell>
+  );
+}
+
+function LargeCrawlConfirm({
+  pages,
+  onAnswer,
+}: {
+  pages: number;
+  onAnswer: (confirmed: boolean) => void;
+}) {
+  return (
+    <Modal onClose={() => onAnswer(false)} labelledBy="large-crawl-title">
+      <h2 id="large-crawl-title" className="text-base font-semibold">
+        {t("Büyük tarama")}
+      </h2>
+      <p className="mt-2 text-sm text-muted">
+        {t("{pages} sayfa taranacak. Biraz zaman alabilir. Devam edelim mi?", {
+          pages: formatNumber(pages),
+        })}
+      </p>
+      <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
+        <button
+          type="button"
+          className="btn btn-ghost btn-sm h-auto min-h-11 whitespace-normal"
+          onClick={() => onAnswer(false)}
+        >
+          {t("Vazgeç")}
+        </button>
+        <button
+          type="button"
+          className="btn btn-primary btn-sm h-auto min-h-11 whitespace-normal"
+          onClick={() => onAnswer(true)}
+        >
+          {t("Taramayı başlat")}
+        </button>
+      </div>
+    </Modal>
   );
 }

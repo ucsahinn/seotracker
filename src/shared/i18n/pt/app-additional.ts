@@ -78,6 +78,14 @@ export const ptAppAdditional: Catalog = {
     "Não foi possível atualizar a instalação; o último status recebido é exibido. Tente novamente.",
   "Kaydedilmemiş değişiklikleriniz var. Bu sayfadan ayrılmak istiyor musunuz?":
     "Você tem alterações não salvas. Deseja sair desta página?",
+  "Kaydedilmemiş değişiklikler": "Alterações não salvas",
+  "Sayfada kal": "Permanecer na página",
+  "Büyük tarama": "Rastreamento em grande escala",
+  "Bağlantı bilgisi okunamadı": "Não foi possível ler os dados da conexão",
+  "Bağlantı bilgisi okunamadı, yeniden dene":
+    "Não foi possível ler os dados da conexão. Tentar novamente",
+  "Taramayı başlat": "Iniciar rastreamento",
+  "Değişiklikleri at ve ayrıl": "Descartar alterações e sair",
   "İstemi kopyalayıp Claude Code ya da Codex'e yapıştırın. Bu istem ajandan kaydetmeden önce onayınızı istemesini ister. Araç çağrıları bilgiyi hemen kaydedebilir; onay davranışı ajanınıza bağlıdır.":
     "Copie o prompt e cole no Claude Code ou Codex. O prompt pede ao agente que solicite sua aprovação antes de salvar. As chamadas de ferramentas podem salvar as informações imediatamente; o comportamento de aprovação depende do seu agente.",
   "İstemi kopyalayıp ajana yapıştırın. Bu istem ajandan mevcut notları gözden geçirmesini ve kaydetmeden önce onayınızı istemesini ister. Uygulama araçları ayrıca bir onay kapısı uygulamaz.":

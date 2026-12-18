@@ -3,7 +3,7 @@ title: Reports and templates
 description: Save search and audit reports as standalone HTML files, browse the library, print to PDF and keep templates for your assistant.
 screen: Raporlar
 route: /p/<proje>/reports
-updated: 2026-10-27
+updated: 2026-10-28
 ---
 
 **Reports** is the library of saved HTML reports for the project. A report is a fixed document: opening it does not refresh Google data, and the date it was saved is not the date its data covers.

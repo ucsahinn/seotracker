@@ -133,3 +133,4 @@ clear.
 - 2026-11-11: `node badseo/harness` needs the dev server on 8787 already running; without it the harness fails with a connection error that reads like a fixture failure.
 - 2026-11-11: a patch exported from a CRLF worktree applies with `git apply --ignore-whitespace` but leaves the touched files CRLF, and `prettier --check .` then fails on all of them; run `prettier --write` on `prettier --list-different .` output.
 - 2026-11-11: oxlint `max-lines` counts code lines only; deleting comments or blank lines does not bring a file back under 400.
+- 2026-12-18: `site-audit-workflow-helpers.test.ts > does not retain large source HTML` tam pakette düştü, tek başına geçti (bellek baskısı altında kararsız).

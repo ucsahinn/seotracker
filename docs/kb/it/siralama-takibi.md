@@ -3,7 +3,7 @@ title: Monitoraggio del posizionamento
 description: Seguire la posizione media su Google delle query e le sue variazioni. L'archivio locale conserva i dati oltre i 16 mesi di Search Console.
 screen: Sıralama takibi
 route: /p/<proje>/rankings
-updated: 2026-10-27
+updated: 2026-10-28
 ---
 
 La schermata mostra le query Web di Search Console archiviate su questo computer. La posizione media non è un piazzamento fisso valido per ogni ricerca: luogo, dispositivo e contesto la modificano. Le impressioni non sono volumi di ricerca.

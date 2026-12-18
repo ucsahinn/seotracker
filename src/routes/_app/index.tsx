@@ -12,6 +12,7 @@ import {
 } from "@/client/lib/error-messages";
 import { UnauthenticatedErrorCard } from "@/client/components/UnauthenticatedErrorCard";
 import { t } from "@/shared/i18n";
+import { Spinner } from "@/client/components/Spinner";
 
 export const Route = createFileRoute("/_app/")({
   component: IndexRedirect,
@@ -88,7 +89,7 @@ function IndexRedirect() {
   // the project and redirects, so nothing renders at this URL.
   return (
     <div className="flex items-center justify-center h-full">
-      <span className="loading loading-spinner loading-md" />
+      <Spinner size="lg" label={t("Yükleniyor")} />
     </div>
   );
 }

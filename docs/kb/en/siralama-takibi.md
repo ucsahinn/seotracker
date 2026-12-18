@@ -3,7 +3,7 @@ title: Rank tracking
 description: Follow average Google positions for your Search Console queries over time, beyond Google's 16-month window, using the local archive.
 screen: Sıralama takibi
 route: /p/<proje>/rankings
-updated: 2026-10-27
+updated: 2026-10-28
 ---
 
 **Rank tracking** reads the Search Console Web queries stored in the local archive. Because the archive lives on your computer, it keeps history that Google drops after 16 months.

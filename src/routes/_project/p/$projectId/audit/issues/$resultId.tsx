@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { LighthouseIssuesScreen } from "@/client/features/lighthouse/issues/LighthouseIssuesScreen";
 import { lighthouseIssuesSearchSchema } from "@/types/schemas/lighthouse";
+import { t } from "@/shared/i18n";
 
 export const Route = createFileRoute(
   "/_project/p/$projectId/audit/issues/$resultId",
@@ -19,7 +20,7 @@ function AuditIssuesPage() {
       projectId={projectId}
       resultId={resultId}
       category={category}
-      backLabel="Site Denetimi"
+      backLabel={t("Site denetimi")}
       onBack={() =>
         void navigate({
           to: "/p/$projectId/audit",

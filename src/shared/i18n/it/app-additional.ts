@@ -74,6 +74,14 @@ export const itAppAdditional: Catalog = {
     "Impossibile aggiornare l’installazione; è mostrato l’ultimo stato ricevuto. Riprova.",
   "Kaydedilmemiş değişiklikleriniz var. Bu sayfadan ayrılmak istiyor musunuz?":
     "Hai modifiche non salvate. Vuoi uscire da questa pagina?",
+  "Kaydedilmemiş değişiklikler": "Modifiche non salvate",
+  "Sayfada kal": "Resta sulla pagina",
+  "Büyük tarama": "Scansione estesa",
+  "Bağlantı bilgisi okunamadı": "Impossibile leggere i dati di connessione",
+  "Bağlantı bilgisi okunamadı, yeniden dene":
+    "Impossibile leggere i dati di connessione. Riprova",
+  "Taramayı başlat": "Avvia scansione",
+  "Değişiklikleri at ve ayrıl": "Scarta le modifiche ed esci",
   "İstemi kopyalayıp Claude Code ya da Codex'e yapıştırın. Bu istem ajandan kaydetmeden önce onayınızı istemesini ister. Araç çağrıları bilgiyi hemen kaydedebilir; onay davranışı ajanınıza bağlıdır.":
     "Copia il prompt e incollalo in Claude Code o Codex. Il prompt chiede all’agente di ottenere la tua conferma prima di salvare. Le chiamate agli strumenti possono salvare subito le informazioni; il comportamento di conferma dipende dal tuo agente.",
   "İstemi kopyalayıp ajana yapıştırın. Bu istem ajandan mevcut notları gözden geçirmesini ve kaydetmeden önce onayınızı istemesini ister. Uygulama araçları ayrıca bir onay kapısı uygulamaz.":

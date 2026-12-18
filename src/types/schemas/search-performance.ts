@@ -71,6 +71,7 @@ export const searchPerformanceViewInputSchema =
 /** A native report must name the period actually displayed by the caller. */
 export const searchReportInputSchema = searchPerformanceInputSchema.extend({
   window: resolvedWindowSchema,
+  pinned: z.boolean().optional(),
 });
 
 /** Exact source links coexist with the original preset and substring aliases. */

@@ -55,7 +55,7 @@ export function CopyButton({
         className="flex size-7 items-center justify-center rounded-field text-muted transition-colors hover:bg-base-200 hover:text-base-content"
       >
         {copied ? (
-          <Check className="size-3.5 text-success" />
+          <Check className="size-3.5 text-[var(--ink-success)]" />
         ) : (
           <Copy className="size-3.5" />
         )}
@@ -79,7 +79,7 @@ export function CopyButton({
       }
     >
       {copied ? (
-        <Check className="size-3 text-success" />
+        <Check className="size-3 text-[var(--ink-success)]" />
       ) : (
         <Copy className="size-3" />
       )}

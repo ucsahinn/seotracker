@@ -374,3 +374,41 @@ Açık kalanlar:
 | Hızlı süzgeçlerin başka süzgeçleri sıfırlaması                  | **karar bekliyor**    | Radyo düğmesi davranışı bilerek olabilir.                                                                                                                                                                                                                                                       |
 | İki `window.confirm` kutusu                                     | **bilerek yapılmadı** | İşlevsel olarak doğru; yalnız görünüm.                                                                                                                                                                                                                                                          |
 | Store paketi yolları                                            | **bitti (CI)**        | 2026-11-11, koşu 43060281090: paket deneme sertifikasıyla imzalanıp kuruldu, kurulum paketinin verisini devraldı, `/api/health` Store klasörünü verdi, belirteçsiz `/mcp` 401 aldı. Adım artık yayını engeller. Gerçek Store gönderimi ve StartupTask'ın oturum açılışında çalışması denenmedi. |
+
+### Üçüncü tur (2026-12-18, Claude + Codex)
+
+- **Kurulum:** seowatcher 0.8.7 bu makinede kurulu ve sağlıklı; Claude Code MCP
+  kaydı eklendi (`/mcp` 200). 0.8.8'e otomatik güncelleme açık.
+- **Arayüz (Claude):** sayfadan ayrılma uyarısı ve 500 sayfa üstü tarama onayı
+  `window.confirm` yerine uygulamanın `Modal`'ı (çevrilebilir düğmeler, odak
+  tuzağı); duyuru anketi yüzdeleri `formatPercent` ("%50"); Lighthouse sorunları
+  geri bağlantısı İngilizcede çevriliyor; yönlendirme sayfası tek `Spinner`;
+  ajan kurulum düğmesi bağlantı okunamazsa "yeniden dene" gösteriyor (eskiden
+  sonsuza dek devre dışı kalıyordu). Dört dilde üç kb sayfasının `updated`
+  tarihi düzeltildi. 7.2 (girişsiz + `ALLOWED_HOST` uyarısı) zaten
+  `selfhost-preflight.ts` içinde vardı: kapandı.
+- **Raporlar (Codex):** indirmede MIME, boş/kısmi yanıt, uzun Unicode adlar;
+  sabit dönem çakışma analizi; arama raporu kaynak kartı.
+- **Site/doküman denetimi:** kırık bağlantı ve çapa 0, sürüm 0.8.8 her yerde
+  tutarlı, kaldırılmış ücretli veri iddiası yok.
+- **Raporlarda ek düzeltmeler.** Arama raporu kartı Arama performansı
+  ekranına döner. Dışa aktarmadan önce bağlantı kesildiyse kullanıcıya
+  Search Console'u bağlaması söylenir. Denetim oluşturucu, yalnızca sorun
+  başlıkları bile dosya bütçesini aşıyorsa sığmayacak ara kopyaları atlar.
+  Adres bütçesi sıfırken Ek A'da adres bulunacağı sözü verilmez.
+- **Yerel doğrulama.** Git Bash test sürecinin PATH'ine eklendiğinde
+  `pnpm test --maxWorkers=2` ile 410 dosyada 2.445 test geçti.
+  [Windows test kurulumu](./LOCAL_DEVELOPMENT.md#running-the-checks).
+- **Chrome kontrolü.** 390 ve 1366 pikselde altı dilin ana sayfaları,
+  Türkçe ve İngilizce kılavuz dizinleri ve rapor kılavuzlarında yatay taşma,
+  eksik yerel dosya veya sayfa hatası görülmedi. Güncel rapor kartı ayrıca
+  örnek verilerle açık ve koyu temada sınandı. Alan adı mülkü alt alanı
+  kapsadığında uyarı çıkmadı, farklı bir sitede uyarı çıktı. Kurulu uygulamanın
+  rapor listesi ayrı kontrol edildi. Canlı Google verisiyle yeni rapor
+  oluşturma ve paket güncellemesi bu kontrolün dışında kaldı.
+- **Dil ve mobil görünüm.** Taslak, büyük tarama ve bağlantı uyarılarındaki
+  yedi yeni metin Almanca, Fransızca, İtalyanca ve Portekizceye çevrildi.
+  `node scripts/i18n-check.mjs --require-complete-locales` dört katalogda
+  4.487/4.487 anahtarı doğruladı. Taslak ve büyük tarama pencerelerinde
+  düğmeler telefonda alt alta diziliyor. Chrome'da taslak penceresinin
+  düğmeleri altı dilde 320, 390 ve 1366 piksel genişlikte ekrana sığdı.

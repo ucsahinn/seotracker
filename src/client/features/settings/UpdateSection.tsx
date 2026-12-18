@@ -208,7 +208,7 @@ export function UpdateSection({ version }: { version: string }) {
 
       {status && !status.updateAvailable && status.outcome === "ok" ? (
         <p className="flex items-center gap-1.5 text-sm text-muted">
-          <CheckCircle2 className="size-4 shrink-0 text-success" />
+          <CheckCircle2 className="size-4 shrink-0 text-[var(--ink-success)]" />
           {t("En güncel sürümü kullanıyorsunuz.")}
         </p>
       ) : null}

@@ -111,6 +111,14 @@ export const deApp: Catalog = {
     "Die Installation konnte nicht aktualisiert werden; der letzte Stand wird angezeigt. Versuchen Sie es erneut.",
   "Kaydedilmemiş değişiklikleriniz var. Bu sayfadan ayrılmak istiyor musunuz?":
     "Sie haben ungespeicherte Änderungen. Möchten Sie diese Seite verlassen?",
+  "Kaydedilmemiş değişiklikler": "Ungespeicherte Änderungen",
+  "Sayfada kal": "Auf der Seite bleiben",
+  "Büyük tarama": "Umfangreiches Crawling",
+  "Bağlantı bilgisi okunamadı": "Verbindungsdaten konnten nicht gelesen werden",
+  "Bağlantı bilgisi okunamadı, yeniden dene":
+    "Verbindungsdaten konnten nicht gelesen werden. Erneut versuchen",
+  "Taramayı başlat": "Crawling starten",
+  "Değişiklikleri at ve ayrıl": "Änderungen verwerfen und gehen",
   "İstemi kopyalayıp Claude Code ya da Codex'e yapıştırın. Bu istem ajandan kaydetmeden önce onayınızı istemesini ister. Araç çağrıları bilgiyi hemen kaydedebilir; onay davranışı ajanınıza bağlıdır.":
     "Kopieren Sie die Anweisung und fügen Sie sie in Claude Code oder Codex ein. Sie fordert den Agenten auf, vor dem Speichern Ihre Zustimmung einzuholen. Werkzeugaufrufe können Angaben sofort speichern; das Einholen der Zustimmung hängt von Ihrem Agenten ab.",
   "İstemi kopyalayıp ajana yapıştırın. Bu istem ajandan mevcut notları gözden geçirmesini ve kaydetmeden önce onayınızı istemesini ister. Uygulama araçları ayrıca bir onay kapısı uygulamaz.":

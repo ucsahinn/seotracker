@@ -3,7 +3,7 @@ title: Understanding Analytics data
 description: Read GA4 sessions, engagement, key events and revenue for your site, check the measurement setup and export the rows you need.
 screen: Analytics
 route: /p/<proje>/analytics
-updated: 2026-10-27
+updated: 2026-10-28
 ---
 
 The **Analytics** screen reads the GA4 property connected to the project. An overview of sessions, engagement rate, key events and purchase revenue sits at the top. Below it, the report selector offers **Landing pages**, **Pages and screens**, **Traffic acquisition**, **Key events**, **Ecommerce**, **Site search**, **Audience** and **Measurement health**. Notes on how to read the numbers are collapsed under **Understanding Analytics data**; the scope, dates and warnings always stay visible.

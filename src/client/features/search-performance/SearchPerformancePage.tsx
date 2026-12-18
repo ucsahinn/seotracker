@@ -96,7 +96,7 @@ export function SearchPerformancePage({
   compare,
   granularity,
   window: pinnedWindow,
-  exactTarget,
+  exactTarget: drill,
   onViewChange,
 }: {
   projectId: string;
@@ -128,7 +128,6 @@ export function SearchPerformancePage({
   const openTodos = view
     ? view.todo.filter((item) => !doneTodos.done.has(item.id))
     : [];
-  const drill = exactTarget;
   const setDrill = (target: DrillTarget) =>
     onViewChange({
       exactQuery: target.dimension === "query" ? target.key : undefined,
@@ -211,11 +210,8 @@ export function SearchPerformancePage({
                 projectId={projectId}
                 filters={filters}
                 window={view.window}
-                disabled={
-                  viewQuery.isPlaceholderData ||
-                  refresh.isPending ||
-                  viewQuery.isFetching
-                }
+                pinned={Boolean(pinnedWindow)}
+                disabled={stale || refresh.isPending || viewQuery.isFetching}
               />
               <TableExportMenu
                 buttonClassName="btn btn-sm gap-1"

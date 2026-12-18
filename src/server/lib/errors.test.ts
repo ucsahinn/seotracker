@@ -6,7 +6,7 @@ import {
   toClientError,
 } from "@/server/lib/errors";
 import { Ga4ReportError } from "@/server/lib/ga4Errors";
-import { GscApiError } from "@/server/lib/gscErrors";
+import { GscApiError, GscNotConnectedError } from "@/server/lib/gscErrors";
 
 describe("toClientError", () => {
   it("sanitizes detailed internal error messages", () => {
@@ -62,6 +62,12 @@ describe("toClientError", () => {
 describe("googleAppError", () => {
   const clientMessage = (error: unknown) =>
     toClientError(googleAppError(error)).message;
+
+  it("asks to connect Search Console if the project was disconnected before export", () => {
+    expect(clientMessage(new GscNotConnectedError("private-project"))).toBe(
+      "UPSTREAM_UNAVAILABLE: Search Console'u bağlayın",
+    );
+  });
 
   it("names a missing GA4 permission and how to grant it", () => {
     const message = clientMessage(

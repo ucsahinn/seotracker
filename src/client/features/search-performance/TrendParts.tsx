@@ -112,7 +112,7 @@ export function TrendLegend({
         <li className="inline-flex items-center gap-1.5">
           <span
             aria-hidden
-            className="inline-block size-3 rounded-sm border border-[var(--hairline-strong)] bg-[repeating-linear-gradient(45deg,currentColor_0_1px,transparent_1px_4px)] opacity-60"
+            className="inline-block size-3 rounded-full border border-[var(--hairline-strong)] bg-[repeating-linear-gradient(45deg,currentColor_0_1px,transparent_1px_4px)] opacity-60"
           />
           {granularity === "day"
             ? t("Taralı günler: Google hâlâ sayıyor, toplamlara katılmadı")

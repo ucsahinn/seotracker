@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { RefreshCw } from "lucide-react";
 import { CopyButton } from "@/client/components/CopyButton";
 import { captureClientEvent } from "@/client/lib/observability";
 import { getAgentConnection } from "@/serverFunctions/agentConnection";
@@ -30,6 +31,21 @@ export function InstallPromptButton({
     typeof window === "undefined"
       ? "http://localhost:3001"
       : window.location.origin;
+
+  if (connection.isError && connection.data === undefined) {
+    return (
+      <button
+        type="button"
+        className={primary ? "btn btn-primary btn-sm" : "btn btn-sm"}
+        onClick={() => void connection.refetch()}
+        disabled={connection.isFetching}
+        title={t("Bağlantı bilgisi okunamadı")}
+      >
+        <RefreshCw className="size-4" aria-hidden />
+        {t("Bağlantı bilgisi okunamadı, yeniden dene")}
+      </button>
+    );
+  }
 
   return (
     <CopyButton

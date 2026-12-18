@@ -83,7 +83,7 @@ export function SavedKeywordsHeader({
                 exporting != null ? (
                   <Loader2 className="size-4 animate-spin" />
                 ) : flash === "done" ? (
-                  <CheckCircle2 className="enter size-4 text-success" />
+                  <CheckCircle2 className="enter size-4 text-[var(--ink-success)]" />
                 ) : (
                   <Download className="size-4" />
                 )

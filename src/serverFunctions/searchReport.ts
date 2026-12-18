@@ -9,6 +9,7 @@ import { requireProjectContext } from "@/serverFunctions/middleware";
 import { REPORT_MAX_HTML_BYTES } from "@/types/schemas/reports";
 import { searchReportInputSchema } from "@/types/schemas/search-performance";
 import { t } from "@/shared/i18n";
+import { addIsoDays } from "@/shared/dataFreshness";
 
 /**
  * Turns the Search performance view on screen into a saved, printable report.
@@ -33,11 +34,15 @@ export const createSearchReport = createServerFn({ method: "POST" })
       filters,
       window: data.window,
     });
-    // A failure here drops the overlaps section, not the report.
+    // Only the ordinary seven-day preset widens to 28 days. Anchor even
+    // that analysis to the displayed end date, across Google's midnight.
+    const overlapStart =
+      data.dateRange === "last_7_days" && !data.pinned
+        ? addIsoDays(view.window.endDate, -27)
+        : view.window.startDate;
     const overlaps = await getCannibalization({
       projectId: context.projectId,
-      dateRange:
-        data.dateRange === "last_7_days" ? "last_28_days" : data.dateRange,
+      window: { startDate: overlapStart, endDate: view.window.endDate },
       device: data.device,
       country: data.country,
       searchType: data.searchType,

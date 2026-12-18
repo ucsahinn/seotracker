@@ -308,7 +308,7 @@ export function PositionDistribution({
               <li key={id} className="inline-flex items-center gap-1.5">
                 <span
                   aria-hidden
-                  className="inline-block size-2.5 rounded-sm"
+                  className="inline-block size-2.5 rounded-full"
                   style={{ background: BUCKET_FILL[id] }}
                 />
                 {bucketLabel(id)}

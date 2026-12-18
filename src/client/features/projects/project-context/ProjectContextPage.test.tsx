@@ -6,7 +6,9 @@ import {
   PROJECT_CONTEXT_SECTION_LABELS,
 } from "@/types/schemas/projectContext";
 
-vi.mock("@tanstack/react-router", () => ({ useBlocker: vi.fn() }));
+vi.mock("@tanstack/react-router", () => ({
+  useBlocker: () => ({ status: "idle" }),
+}));
 
 const getProjectContext = vi.hoisted(() => vi.fn());
 vi.mock("@/serverFunctions/projectContext", () => ({

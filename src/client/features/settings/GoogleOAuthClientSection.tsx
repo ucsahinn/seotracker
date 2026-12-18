@@ -217,7 +217,7 @@ export function GoogleOAuthClientSection() {
         {stored && !editing ? (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-box border border-base-300 p-3">
             <div className="flex min-w-0 items-center gap-2">
-              <CheckCircle2 className="size-4 shrink-0 text-success" />
+              <CheckCircle2 className="size-4 shrink-0 text-[var(--ink-success)]" />
               <span
                 className="truncate font-mono text-sm"
                 title={status?.clientId ?? undefined}

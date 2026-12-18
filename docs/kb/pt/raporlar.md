@@ -3,7 +3,7 @@ title: Relatórios e modelos
 description: Salve relatórios de pesquisa, auditoria e do agente como arquivos HTML, encontre-os, imprima em PDF e compartilhe; modelos e limites.
 screen: Raporlar
 route: /p/<proje>/reports
-updated: 2026-10-27
+updated: 2026-10-28
 ---
 
 Um relatório é um documento HTML salvo no projeto. Abri-lo não atualiza os dados do Google, e a data em que foi salvo não é a data das medições.

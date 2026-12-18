@@ -43,6 +43,53 @@ it("F14 does not promote an unverified legacy title as the current site summary"
     false,
   );
 });
+it("recognizes a native domain property covering the project's subdomain", () => {
+  render(
+    <ReportsSummary
+      projectId="p"
+      latest={{
+        ...legacy,
+        nativeKind: "search-performance-export",
+        nativeIdentity: JSON.stringify([
+          "native-search-v1",
+          "p",
+          "sc-domain:example.com",
+          "2026-09-01",
+          "2026-09-28",
+          "web",
+          null,
+          null,
+        ]),
+        projectDomain: "blog.example.com",
+      }}
+    />,
+  );
+  expect(screen.getByText("Kaynak site: example.com")).toBeTruthy();
+  expect(
+    screen
+      .getByRole("link", { name: "Arama performansı" })
+      .getAttribute("href"),
+  ).toBe("/p/$projectId/search-performance");
+  expect(screen.queryByText(/Bu rapor projenin sitesine ait değil/)).toBeNull();
+});
+
+it.each(["invalid", '["native-search-v1","other","sc-domain:example.com"]'])(
+  "keeps an untrusted search identity unverified (%s)",
+  (nativeIdentity) => {
+    render(
+      <ReportsSummary
+        projectId="p"
+        latest={{
+          ...legacy,
+          nativeKind: "search-performance-export",
+          nativeIdentity,
+        }}
+      />,
+    );
+    expect(screen.getByText(/Kaynak site doğrulanamadı/)).toBeTruthy();
+  },
+);
+
 it("F14 flags a verified source that differs from the project site", () => {
   render(
     <ReportsSummary

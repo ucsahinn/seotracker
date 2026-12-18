@@ -19,7 +19,6 @@ import {
   shouldValidateFieldOnChange,
 } from "@/client/lib/forms";
 import { getStandardErrorMessage } from "@/client/lib/error-messages";
-import { formatNumber } from "@/client/lib/format";
 import { t } from "@/shared/i18n";
 
 function getLaunchValidationErrors(
@@ -49,6 +48,10 @@ export function useLaunchController({
   onAuditStarted: (auditId: string) => void;
 }) {
   const maxPagesLimit = getMaxPagesLimit();
+  const [largeCrawl, setLargeCrawl] = React.useState<{
+    pages: number;
+    resolve: (confirmed: boolean) => void;
+  } | null>(null);
   const historyQuery = useQuery({
     queryKey: ["audit-history", projectId],
     queryFn: () => getAuditHistory({ data: { projectId } }),
@@ -92,11 +95,10 @@ export function useLaunchController({
       formApi.setErrorMap({ onSubmit: undefined });
 
       if (effectiveMaxPages > 500) {
-        const confirmed = window.confirm(
-          t("{pages} sayfa taranacak. Biraz zaman alabilir. Devam edelim mi?", {
-            pages: formatNumber(effectiveMaxPages),
-          }),
+        const confirmed = await new Promise<boolean>((resolve) =>
+          setLargeCrawl({ pages: effectiveMaxPages, resolve }),
         );
+        setLargeCrawl(null);
         if (!confirmed) {
           return;
         }
@@ -141,6 +143,8 @@ export function useLaunchController({
 
   return {
     launchForm,
+    /** Pending large-crawl confirmation; the view renders it as a modal. */
+    largeCrawl,
     historyQuery,
     /** The project's own site, so the history can open on its audits. */
     projectDomain: domain,

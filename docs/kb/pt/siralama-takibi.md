@@ -3,7 +3,7 @@ title: Acompanhamento de posições
 description: Acompanhe a posição média das consultas no Google e suas variações. O arquivo local guarda os dados além dos 16 meses do Search Console.
 screen: Sıralama takibi
 route: /p/<proje>/rankings
-updated: 2026-10-27
+updated: 2026-10-28
 ---
 
 A tela mostra as consultas da Web do Search Console arquivadas neste computador. A posição média não é uma colocação fixa válida para toda pesquisa: localização, dispositivo e contexto a alteram. Impressões não são volume de busca.

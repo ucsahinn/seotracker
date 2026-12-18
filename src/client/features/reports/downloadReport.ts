@@ -59,7 +59,14 @@ export async function downloadReport(
         "Rapor indirmesi başka bir sayfaya yönlendirildi. Uygulamayı yenileyip erişiminizi kontrol edin.",
       ),
     );
-  if (!response.ok) {
+  if (
+    response.status !== 200 ||
+    response.headers
+      .get("content-type")
+      ?.split(";")[0]
+      ?.trim()
+      .toLowerCase() !== "text/html"
+  ) {
     // Surfaced verbatim: getStandardErrorMessage returns error.message, so
     // this string is UI copy rather than a developer note.
     if (response.status === 404)
@@ -87,6 +94,11 @@ export async function downloadReport(
       ),
     );
   }
+  if (!storedHtml.trim()) {
+    throw new Error(
+      t("Rapor sunucusu indirmeyi tamamlayamadı. Biraz sonra yeniden indirin."),
+    );
+  }
   const html = withDownloadCsp(storedHtml);
   downloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), filename);
 }
@@ -112,14 +124,18 @@ export function reportFilename(title: string, date = new Date()): string {
     .replace(/\s+/g, " ")
     .trim()
     .replace(/^\.+/, "");
-  // Cut by grapheme so an emoji is never split into a lone surrogate.
-  const safe = Array.from(
-    new Intl.Segmenter().segment(cleaned),
-    (part) => part.segment,
-  )
-    .slice(0, 80)
-    .join("")
-    .replace(/[.\s-]+$/, "");
+  // Reserve 16 bytes for -YYYY-MM-DD.html and one for a device-name prefix.
+  // A single grapheme can contain several code points.
+  const encoder = new TextEncoder();
+  let remaining = 255 - 16 - 1;
+  const parts: string[] = [];
+  for (const { segment } of new Intl.Segmenter().segment(cleaned)) {
+    remaining -= encoder.encode(segment).length;
+    if (remaining < 0) break;
+    parts.push(segment);
+    if (parts.length === 80) break;
+  }
+  const safe = parts.join("").replace(/[.\s-]+$/, "");
   const base = RESERVED_NAME.test(safe) ? `_${safe}` : safe;
   // The reader's own calendar day, as `formatDate` shows it: UTC would stamp
   // the previous day on a Turkish morning before 03:00.

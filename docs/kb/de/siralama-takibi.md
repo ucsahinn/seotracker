@@ -3,7 +3,7 @@ title: Ranking-Verfolgung
 description: Google-Positionen Ihrer Suchanfragen und deren Entwicklung verfolgen. Das lokale Archiv bewahrt Daten auch über die 16-Monate-Grenze hinaus.
 screen: Sıralama takibi
 route: /p/<proje>/rankings
-updated: 2026-10-27
+updated: 2026-10-28
 ---
 
 Die Ranking-Verfolgung zeigt Suchanfragen der Websuche aus Ihrem lokalen Archiv der Search-Console-Daten. Die durchschnittliche Position ist kein fester Rang: Ort, Gerät und Suchkontext verändern das Ergebnis jeder einzelnen Suche. Impressionen sind kein Suchvolumen. Rankings von Mitbewerbern, Suchvolumen und Traffic-Prognosen liefert die App nicht.

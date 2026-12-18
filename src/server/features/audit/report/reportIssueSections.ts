@@ -56,7 +56,7 @@ function issueArticle(group: IssueGroup, caps: ReportCaps): string {
     ${group.howToFix ? `<p class="fix"><strong>${t("Nasıl düzeltilir:")}</strong> ${escapeHtml(group.howToFix)}</p>` : ""}
     ${shown.length > 0 ? rowsTable(shown, caps) : ""}
     ${moreLine(hidden, group.siteLevel ? "record" : "address")}
-    ${hidden > 0 ? `<p class="note">${t('Kalan adresler raporun sonundaki <a href="#ek-adresler">Ek A</a> bölümünde.')}</p>` : ""}
+    ${hidden > 0 && caps.appendix > 0 ? `<p class="note">${t('Kalan adresler raporun sonundaki <a href="#ek-adresler">Ek A</a> bölümünde.')}</p>` : ""}
   </article>`;
 }
 
@@ -67,7 +67,7 @@ export function issuesSection(
   omittedTypes: number,
   reliable: boolean,
 ): string {
-  if (groups.length === 0) {
+  if (groups.length === 0 && omittedTypes === 0) {
     return `<section id="sorunlar">
       <h2>${t("4. Sorunlar")}</h2>
       <p class="empty">${reliable ? t("Bu denetimde kayıtlı sorun yok.") : t("Sorun listesi eksik olabilir (denetim tamamlanmadı).")}</p>

@@ -3,7 +3,7 @@ title: Report e modelli
 description: Salvare report di ricerca, controllo e agente come file HTML singoli, ritrovarli, stamparli in PDF e condividerli; modelli e limiti.
 screen: Raporlar
 route: /p/<proje>/reports
-updated: 2026-10-27
+updated: 2026-10-28
 ---
 
 Un report è un documento HTML salvato nel progetto. Aprirlo non aggiorna i dati Google, e la data di salvataggio non coincide con la data delle misurazioni.

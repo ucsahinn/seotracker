@@ -78,7 +78,7 @@ export function DownloadReportButton({
       {flash === "pending" ? (
         <Loader2 className="size-4 animate-spin" />
       ) : flash === "done" ? (
-        <CheckCircle2 className="enter size-4 text-success" />
+        <CheckCircle2 className="enter size-4 text-[var(--ink-success)]" />
       ) : (
         <FileDown className="size-4" />
       )}

@@ -3,7 +3,7 @@ title: Capire i dati di Analytics
 description: Leggere sessioni, coinvolgimento, eventi chiave ed entrate GA4 del sito, controllare la misurazione ed esportare le righe necessarie.
 screen: Analytics
 route: /p/<proje>/analytics
-updated: 2026-10-27
+updated: 2026-10-28
 ---
 
 La schermata **Analytics** legge la proprietà GA4 collegata al progetto. In alto c'è un riepilogo di sessioni, tasso di coinvolgimento, eventi chiave ed entrate da acquisti. Sotto, il selettore dei report offre **Pagine di destinazione**, **Pagine e schermate**, **Acquisizione del traffico**, **Eventi chiave**, **E-commerce**, **Ricerca nel sito**, **Pubblico** e **Stato della misurazione**. Le note su come leggere i numeri sono raccolte nella sezione chiusa **Capire i dati di Analytics**; ambito, date e avvisi restano sempre visibili.

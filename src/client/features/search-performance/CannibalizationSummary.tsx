@@ -252,7 +252,7 @@ export function OverlapsTab({
           {t(
             "Aynı sorguda birden çok sayfanızın göründüğü durumlar. Sayfalar birbirinin tıklamasını bölebilir; birini ana sayfa yapıp diğerlerinden ona bağlantı vermek çoğu zaman yeter.",
           )}
-          {range === "last_7_days"
+          {range === "last_7_days" && !window
             ? ` ${t("Bu analiz için 7 günlük seçim 28 güne çıkarılır. Gerçek tarih aralığı aşağıda yazar.")}`
             : null}
         </p>

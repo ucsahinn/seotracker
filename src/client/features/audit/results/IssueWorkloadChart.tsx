@@ -207,7 +207,7 @@ export function IssueWorkloadChart({
           <li key={severity} className="inline-flex items-center gap-1.5">
             <span
               aria-hidden
-              className="size-2.5 rounded-[2px]"
+              className="size-2.5 rounded-full"
               style={{ background: SEVERITY_FILL[severity] }}
             />
             <SeverityIcon severity={severity} className="size-3" />

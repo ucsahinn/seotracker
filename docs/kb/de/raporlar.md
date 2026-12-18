@@ -3,7 +3,7 @@ title: Berichte und Vorlagen
 description: Audit-, Suchleistungs- und Agentenberichte als einzelne HTML-Dateien speichern, auf dem Smartphone öffnen, drucken oder per E-Mail teilen.
 screen: Raporlar
 route: /p/<proje>/reports
-updated: 2026-10-27
+updated: 2026-10-28
 ---
 
 Ein Bericht ist ein gespeichertes HTML-Dokument des Projekts. Beim Öffnen fragt die App Google nicht neu ab; der Bericht zeigt den Stand zum Zeitpunkt seiner Erstellung. Das Speicherdatum ist nicht das Datum der Messung.

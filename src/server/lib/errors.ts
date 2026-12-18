@@ -6,7 +6,11 @@ import {
   Ga4ReportError,
   Ga4TokenError,
 } from "@/server/lib/ga4Errors";
-import { GscApiError, GscTokenError } from "@/server/lib/gscErrors";
+import {
+  GscApiError,
+  GscNotConnectedError,
+  GscTokenError,
+} from "@/server/lib/gscErrors";
 import { UpstreamNetworkError } from "@/server/lib/fetchRetry";
 import { t } from "@/shared/i18n";
 import { googleFailureReason } from "@/server/features/google/googleFailureReason";
@@ -41,6 +45,10 @@ export function asAppError(error: unknown): AppError | null {
  * each need a different action, and one generic "try again" hid which.
  */
 export function googleAppError(error: unknown): AppError | null {
+  // The connection can disappear between viewing a report and exporting it.
+  if (error instanceof GscNotConnectedError) {
+    return new AppError("UPSTREAM_UNAVAILABLE", t("Search Console'u bağlayın"));
+  }
   if (error instanceof UpstreamNetworkError) {
     return new AppError("UPSTREAM_UNAVAILABLE", unreachableCopy(error.reason));
   }
