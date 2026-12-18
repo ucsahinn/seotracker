@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   deleteAuditForProject: vi.fn(),
   getAuditUsageForOrganization: vi.fn(),
   workflowCreate: vi.fn(),
+  recordComparison: vi.fn(),
 }));
 
 vi.mock("cloudflare:workers", () => ({
@@ -29,6 +30,7 @@ vi.mock("cloudflare:workers", () => ({
 vi.mock("@/server/features/audit/repositories/AuditRepository", () => ({
   AuditRepository: {
     createAudit: mocks.createAudit,
+    recordComparison: mocks.recordComparison,
     getAuditsByProject: mocks.getAuditsByProject,
     getIssueCountsByAudit: mocks.getIssueCountsByAudit,
     getAuditForProject: mocks.getAuditForProject,
@@ -279,6 +281,33 @@ it("C24 history uses persisted population and coverage instead of count normaliz
     previousAuditId: "b",
     compatible: true,
   });
+});
+
+it("history reads a stored verdict instead of reloading the audits' rows", async () => {
+  mocks.getAuditsByProject.mockResolvedValue([
+    historyRow("a", 144, "2026-01-01"),
+    {
+      ...historyRow("b", 144, "2026-02-01"),
+      comparedToAuditId: "a",
+      comparisonCompatible: true,
+    },
+    // Its stored previous audit was deleted: the verdict no longer applies.
+    {
+      ...historyRow("c", 144, "2026-03-01"),
+      comparedToAuditId: "gone",
+      comparisonCompatible: true,
+    },
+  ]);
+  mocks.getIssueCountsByAudit.mockResolvedValue(new Map());
+  mocks.loadSnapshot.mockResolvedValue(historySnapshot(144));
+  const rows = await AuditService.getHistory("p");
+  expect(rows.find((row) => row.id === "b")?.comparison?.compatible).toBe(true);
+  expect(mocks.loadSnapshot).toHaveBeenCalledTimes(2);
+  expect(mocks.recordComparison).toHaveBeenCalledExactlyOnceWith(
+    "c",
+    "b",
+    true,
+  );
 });
 
 it("history does not read the rows of two audits whose settings differ", async () => {

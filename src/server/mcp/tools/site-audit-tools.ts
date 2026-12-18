@@ -225,6 +225,12 @@ const pagesInputSchema = {
     .max(1_000)
     .optional()
     .describe("Max pages to return (default 100)."),
+  includeAnchors: z
+    .boolean()
+    .optional()
+    .describe(
+      "Add each page's internal links with their link text as `anchors` ([{ targetUrl, anchor }], up to 100 per page, icon-only links omitted). Only audits run since anchors were stored have them (default false).",
+    ),
 } as const;
 
 type PagesArgs = z.infer<z.ZodObject<typeof pagesInputSchema>>;
@@ -262,6 +268,7 @@ export const getAuditPagesTool = {
         statusCode: args.statusCode,
         urlContains: args.urlContains,
         limit,
+        includeAnchors: args.includeAnchors,
       },
     );
 

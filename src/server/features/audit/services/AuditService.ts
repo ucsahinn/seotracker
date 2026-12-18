@@ -203,17 +203,16 @@ async function getHistory(projectId: string) {
     string,
     { previousAuditId: string; compatible: boolean }
   >();
-  const snapshots = new Map<
-    string,
-    ReturnType<typeof loadPanelAuditSnapshot>
-  >();
+  // Only the newest snapshot is kept: the next audit of the site compares
+  // against it, and holding every audit's rows at once is what made this list
+  // heavy.
+  let kept: {
+    id: string;
+    pending: ReturnType<typeof loadPanelAuditSnapshot>;
+  } | null = null;
   const snapshot = (id: string) => {
-    let pending = snapshots.get(id);
-    if (!pending) {
-      pending = loadPanelAuditSnapshot(projectId, id);
-      snapshots.set(id, pending);
-    }
-    return pending;
+    if (kept?.id === id) return kept.pending;
+    return loadPanelAuditSnapshot(projectId, id);
   };
   const lastBySite = new Map<string, string>();
   const previousConfigs = new Map(
@@ -232,16 +231,46 @@ async function getHistory(projectId: string) {
       comparisons.set(audit.id, { previousAuditId, compatible });
       continue;
     }
+    // A finished audit never changes, so the verdict against the same previous
+    // audit is read from its row. A deleted previous audit changes the pairing
+    // and the stored verdict is ignored.
+    if (
+      audit.comparedToAuditId === previousAuditId &&
+      typeof audit.comparisonCompatible === "boolean"
+    ) {
+      comparisons.set(audit.id, {
+        previousAuditId,
+        compatible: audit.comparisonCompatible,
+      });
+      continue;
+    }
+    let computed = false;
     try {
+      const currentPending = snapshot(audit.id);
+      kept = { id: audit.id, pending: currentPending };
       const [current, previous] = await Promise.all([
-        snapshot(audit.id),
+        currentPending,
         snapshot(previousAuditId),
       ]);
       const comparison = comparePanelAudits(current, previous);
       // History totals include all checks; a partial intersection cannot justify a total delta.
       compatible = comparison !== null && !comparison.partial;
+      computed = true;
     } catch {
-      // Missing historical evidence must never turn into an inferred trend.
+      // Missing historical evidence must never turn into an inferred trend,
+      // and a failed read is not remembered as a verdict.
+      kept = null;
+    }
+    if (computed) {
+      try {
+        await AuditRepository.recordComparison(
+          audit.id,
+          previousAuditId,
+          compatible,
+        );
+      } catch {
+        // Only the shortcut is lost; the verdict above is still right.
+      }
     }
     comparisons.set(audit.id, { previousAuditId, compatible });
   }

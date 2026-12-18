@@ -146,6 +146,13 @@ describe("backfillCrawlDepths", () => {
   });
 });
 
+const link = (path: string, anchor: string | null, isInternal = true) => ({
+  targetUrl: `https://${isInternal ? "example.com" : "other.com"}${path}`,
+  anchor,
+  isInternal,
+  isNofollow: false,
+});
+
 describe("insertCrawledBatch page signals", () => {
   it("stores the signals and replaces a page's schema types and tag ids on retry", async () => {
     const page = (
@@ -192,6 +199,36 @@ describe("insertCrawledBatch page signals", () => {
         .prepare("SELECT tag_id FROM audit_page_analytics_ids")
         .all(),
     ).toEqual([{ tag_id: "GTM-BBB222" }]);
+  });
+
+  it("keeps the link text of internal links, replaced on retry, and reads it back", async () => {
+    const page = (links: ReturnType<typeof link>[]) =>
+      makeCrawledPage({ id: "an1", url: "https://example.com/n", links });
+
+    await AuditRepository.insertCrawledBatch(
+      "n1",
+      [page([link("/old", "Old text")])],
+      [],
+    );
+    await AuditRepository.insertCrawledBatch(
+      "n1",
+      [
+        page([
+          link("/a", "Pricing"),
+          link("/icon", null),
+          link("/x", "Elsewhere", false),
+        ]),
+      ],
+      [],
+    );
+
+    const { pages } = await AuditRepository.searchPagesForAudit("n1", {
+      limit: 10,
+      includeAnchors: true,
+    });
+    expect(pages[0]?.anchors).toEqual([
+      { targetUrl: "https://example.com/a", anchor: "Pricing" },
+    ]);
   });
 
   it("leaves the signal columns empty for a page with no analyzed HTML", async () => {

@@ -23,6 +23,7 @@ import { db } from "@/db";
 import {
   auditIssues,
   auditPageAnalyticsIds,
+  auditPageAnchors,
   auditPages,
   auditPageSchemaTypes,
 } from "@/db/schema";
@@ -43,6 +44,10 @@ import type { CrawledPageResult } from "@/server/lib/audit/types";
 const PAGES_PER_COMMIT = 10;
 /** Child rows per insert statement: three bound values each, under D1's 100. */
 const CHILD_ROWS_PER_INSERT = 30;
+/** Four bound values per anchor row. */
+const ANCHOR_ROWS_PER_INSERT = 20;
+/** Internal links with text kept per page; a mega-menu has far more. */
+const MAX_ANCHORS_PER_PAGE = 100;
 
 async function issueRow(auditId: string, issue: DetectedIssue) {
   return {
@@ -161,6 +166,17 @@ function childRows(auditId: string, pages: CrawledPageResult[]) {
         tagId,
       })),
     ),
+    anchors: pages.flatMap((page) =>
+      page.links
+        .filter((link) => link.isInternal && link.anchor)
+        .slice(0, MAX_ANCHORS_PER_PAGE)
+        .map((link) => ({
+          auditId,
+          pageId: page.id,
+          targetUrl: link.targetUrl,
+          anchor: link.anchor ?? "",
+        })),
+    ),
   };
 }
 
@@ -205,6 +221,9 @@ async function insertCrawledBatch(
       tx
         .delete(auditPageAnalyticsIds)
         .where(inArray(auditPageAnalyticsIds.pageId, pageIds)),
+      tx
+        .delete(auditPageAnchors)
+        .where(inArray(auditPageAnchors.pageId, pageIds)),
       ...group.map((page) => {
         const dataColumns = pageDataColumns(page);
         return tx
@@ -220,6 +239,9 @@ async function insertCrawledBatch(
       ),
       ...chunk(children.analyticsIds, CHILD_ROWS_PER_INSERT).map((rows) =>
         tx.insert(auditPageAnalyticsIds).values(rows).onConflictDoNothing(),
+      ),
+      ...chunk(children.anchors, ANCHOR_ROWS_PER_INSERT).map((rows) =>
+        tx.insert(auditPageAnchors).values(rows).onConflictDoNothing(),
       ),
       ...pageIds.flatMap((pageId) =>
         (issueRowsByPage[pageId] ?? []).map((row) =>

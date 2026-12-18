@@ -62,6 +62,13 @@ export const audits = sqliteTable(
     // connected property's. Null on audits from before this was recorded,
     // false when there was nothing to compare (no property, no G- tag).
     analyticsCompared: integer("analytics_compared", { mode: "boolean" }),
+    // The history list's verdict on this audit against the previous completed
+    // audit of the same site, kept so the list does not reload both audits'
+    // page, issue and speed rows on every open. Null until first computed
+    // (every audit from before migration 0077); trusted only while
+    // compared_to_audit_id still names the current previous audit.
+    comparedToAuditId: text("compared_to_audit_id"),
+    comparisonCompatible: integer("comparison_compatible", { mode: "boolean" }),
   },
   (table) => [
     index("audits_project_id_idx").on(table.projectId),
@@ -216,6 +223,28 @@ export const auditPageAnalyticsIds = sqliteTable(
   (table) => [
     primaryKey({ columns: [table.pageId, table.tagId] }),
     index("audit_page_analytics_ids_audit_id_idx").on(table.auditId),
+  ],
+);
+
+// One row per internal link a page carries that has link text: the page it is
+// on, where it points and what it says. The first text seen for a target on
+// that page wins; icon-only links have no text and no row. Capped per page by
+// the writer, so a mega-menu cannot turn one page into thousands of rows.
+export const auditPageAnchors = sqliteTable(
+  "audit_page_anchors",
+  {
+    auditId: text("audit_id")
+      .notNull()
+      .references(() => audits.id, { onDelete: "cascade" }),
+    pageId: text("page_id")
+      .notNull()
+      .references(() => auditPages.id, { onDelete: "cascade" }),
+    targetUrl: text("target_url").notNull(),
+    anchor: text("anchor").notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.pageId, table.targetUrl] }),
+    index("audit_page_anchors_audit_id_idx").on(table.auditId),
   ],
 );
 

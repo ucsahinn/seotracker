@@ -10,9 +10,11 @@ import {
   audits,
   auditIssues,
   auditLighthouseResults,
+  auditPageAnchors,
   auditPages,
   projects,
 } from "@/db/schema";
+import { groupBy } from "remeda";
 import { getIssueCountsByAudit } from "./auditSummaryQueries";
 import { AuditCrawlRepository } from "./AuditCrawlRepository";
 import type { AuditConfig } from "@/server/lib/audit/types";
@@ -243,6 +245,8 @@ async function searchPagesForAudit(
     statusCode?: number;
     urlContains?: string;
     limit: number;
+    /** Attach each page's stored internal link texts as `anchors`. */
+    includeAnchors?: boolean;
   },
 ) {
   const where = and(
@@ -257,16 +261,53 @@ async function searchPagesForAudit(
       ? sql`instr(${auditPages.url}, ${filters.urlContains}) > 0`
       : undefined,
   );
-  const [pages, [totalRow]] = await Promise.all([
-    db
-      .select(slimPageColumns)
-      .from(auditPages)
-      .where(where)
-      .orderBy(asc(auditPages.url), asc(auditPages.id))
-      .limit(filters.limit),
+  const slice = db
+    .select(slimPageColumns)
+    .from(auditPages)
+    .where(where)
+    .orderBy(asc(auditPages.url), asc(auditPages.id))
+    .limit(filters.limit);
+  const [pages, [totalRow], anchorRows] = await Promise.all([
+    slice,
     db.select({ value: count() }).from(auditPages).where(where),
+    filters.includeAnchors
+      ? db
+          .select({
+            pageId: auditPageAnchors.pageId,
+            targetUrl: auditPageAnchors.targetUrl,
+            anchor: auditPageAnchors.anchor,
+          })
+          .from(auditPageAnchors)
+          .where(
+            and(
+              eq(auditPageAnchors.auditId, auditId),
+              inArray(
+                auditPageAnchors.pageId,
+                db
+                  .select({ id: auditPages.id })
+                  .from(auditPages)
+                  .where(where)
+                  .orderBy(asc(auditPages.url), asc(auditPages.id))
+                  .limit(filters.limit),
+              ),
+            ),
+          )
+      : [],
   ]);
-  return { pages, total: totalRow?.value ?? 0 };
+  const anchorsByPage = groupBy(anchorRows, (row) => row.pageId);
+  return {
+    pages: pages.map((page) => ({
+      ...page,
+      // Absent, not empty, when not asked for: an empty list reads as "none".
+      anchors: filters.includeAnchors
+        ? (anchorsByPage[page.id] ?? []).map(({ targetUrl, anchor }) => ({
+            targetUrl,
+            anchor,
+          }))
+        : undefined,
+    })),
+    total: totalRow?.value ?? 0,
+  };
 }
 
 /** URLs for a handful of page ids (one Lighthouse wave); ids are few, so one IN list stays under D1's bound-parameter limit. */
@@ -374,8 +415,21 @@ async function deleteAuditForProject(auditId: string, projectId: string) {
     .where(and(eq(audits.id, auditId), eq(audits.projectId, projectId)));
 }
 
+/** Remember the history list's verdict so the next open reads no page rows. */
+async function recordComparison(
+  auditId: string,
+  comparedToAuditId: string,
+  compatible: boolean,
+) {
+  await db
+    .update(audits)
+    .set({ comparedToAuditId, comparisonCompatible: compatible })
+    .where(eq(audits.id, auditId));
+}
+
 export const AuditRepository = {
   createAudit,
+  recordComparison,
   updateAuditProgress,
   recordAuditNotice,
   completeAudit,
