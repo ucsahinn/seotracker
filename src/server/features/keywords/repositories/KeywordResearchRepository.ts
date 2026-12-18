@@ -1,15 +1,4 @@
-import {
-  and,
-  asc,
-  count,
-  desc,
-  eq,
-  gte,
-  inArray,
-  lte,
-  sql,
-  type SQL,
-} from "drizzle-orm";
+import { and, asc, count, desc, eq, inArray, sql, type SQL } from "drizzle-orm";
 import { db } from "@/db";
 import { runBatch } from "@/db/runBatch";
 import { AppError } from "@/server/lib/errors";
@@ -31,12 +20,6 @@ type SavedKeywordsListParams = {
   search?: string;
   includeTerms?: string[];
   excludeTerms?: string[];
-  minVolume?: number | null;
-  maxVolume?: number | null;
-  minCpc?: number | null;
-  maxCpc?: number | null;
-  minDifficulty?: number | null;
-  maxDifficulty?: number | null;
   tagIds?: string[];
   tagNames?: string[];
   page?: number;
@@ -45,14 +28,7 @@ type SavedKeywordsListParams = {
   order?: "asc" | "desc";
 };
 
-type SavedKeywordSortField =
-  | "createdAt"
-  | "keyword"
-  | "searchVolume"
-  | "cpc"
-  | "competition"
-  | "keywordDifficulty"
-  | "fetchedAt";
+type SavedKeywordSortField = "createdAt" | "keyword" | "fetchedAt";
 
 type SavedKeywordListRow = {
   row: SavedKeywordRecord;
@@ -65,12 +41,7 @@ async function upsertKeywordMetric(params: {
   keyword: string;
   locationCode: number;
   languageCode: string;
-  searchVolume: number | null;
-  cpc: number | null;
-  competition: number | null;
-  keywordDifficulty: number | null;
   intent: string | null;
-  monthlySearchesJson: string;
 }) {
   const fetchedAt = new Date().toISOString();
 
@@ -81,12 +52,7 @@ async function upsertKeywordMetric(params: {
       keyword: params.keyword,
       locationCode: params.locationCode,
       languageCode: params.languageCode,
-      searchVolume: params.searchVolume,
-      cpc: params.cpc,
-      competition: params.competition,
-      keywordDifficulty: params.keywordDifficulty,
       intent: params.intent,
-      monthlySearches: params.monthlySearchesJson,
       fetchedAt,
     })
     .onConflictDoUpdate({
@@ -97,12 +63,7 @@ async function upsertKeywordMetric(params: {
         keywordMetrics.languageCode,
       ],
       set: {
-        searchVolume: params.searchVolume,
-        cpc: params.cpc,
-        competition: params.competition,
-        keywordDifficulty: params.keywordDifficulty,
         intent: params.intent,
-        monthlySearches: params.monthlySearchesJson,
         fetchedAt,
       },
     });
@@ -178,12 +139,6 @@ function buildSavedKeywordWhere(params: {
   search?: string;
   includeTerms?: string[];
   excludeTerms?: string[];
-  minVolume?: number | null;
-  maxVolume?: number | null;
-  minCpc?: number | null;
-  maxCpc?: number | null;
-  minDifficulty?: number | null;
-  maxDifficulty?: number | null;
   tagIds?: string[];
 }) {
   const clauses: SQL[] = [eq(savedKeywords.projectId, params.projectId)];
@@ -200,24 +155,6 @@ function buildSavedKeywordWhere(params: {
     const trimmed = term.trim();
     if (!trimmed) continue;
     clauses.push(keywordContains(trimmed, true));
-  }
-  if (params.minVolume != null) {
-    clauses.push(gte(keywordMetrics.searchVolume, params.minVolume));
-  }
-  if (params.maxVolume != null) {
-    clauses.push(lte(keywordMetrics.searchVolume, params.maxVolume));
-  }
-  if (params.minCpc != null) {
-    clauses.push(gte(keywordMetrics.cpc, params.minCpc));
-  }
-  if (params.maxCpc != null) {
-    clauses.push(lte(keywordMetrics.cpc, params.maxCpc));
-  }
-  if (params.minDifficulty != null) {
-    clauses.push(gte(keywordMetrics.keywordDifficulty, params.minDifficulty));
-  }
-  if (params.maxDifficulty != null) {
-    clauses.push(lte(keywordMetrics.keywordDifficulty, params.maxDifficulty));
   }
   if (params.tagIds && params.tagIds.length > 0) {
     clauses.push(
@@ -242,14 +179,6 @@ function buildSavedKeywordOrderBy(
       // By the folded key, not the display form: SQLite compares bytes, so
       // "Zebra" sorted before "apple" and "çay" after everything.
       return direction(matchableKey);
-    case "searchVolume":
-      return direction(keywordMetrics.searchVolume);
-    case "cpc":
-      return direction(keywordMetrics.cpc);
-    case "competition":
-      return direction(keywordMetrics.competition);
-    case "keywordDifficulty":
-      return direction(keywordMetrics.keywordDifficulty);
     case "fetchedAt":
       return direction(keywordMetrics.fetchedAt);
     case "createdAt":
@@ -287,12 +216,6 @@ async function listSavedKeywordsByProject(
     search: params.search,
     includeTerms: params.includeTerms,
     excludeTerms: params.excludeTerms,
-    minVolume: params.minVolume,
-    maxVolume: params.maxVolume,
-    minCpc: params.minCpc,
-    maxCpc: params.maxCpc,
-    minDifficulty: params.minDifficulty,
-    maxDifficulty: params.maxDifficulty,
     tagIds,
   });
 
@@ -378,7 +301,7 @@ async function listSavedKeywordRowsByKeywords(params: {
 const QUERY_CHUNK_SIZE = 80;
 const DELETE_CHUNK_SIZE = 90;
 // The list query also binds up to 50 other values (project, search, 20 include
-// and 20 exclude terms, 6 numeric bounds, limit and offset), so the combined
+// and 20 exclude terms, limit and offset), so the combined
 // tagIds + resolved tagNames filter gets the remaining 50 of D1's 100.
 const MAX_TAG_FILTER = 50;
 

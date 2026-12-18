@@ -1,6 +1,5 @@
 import { KeywordResearchRepository } from "@/server/features/keywords/repositories/KeywordResearchRepository";
 import { AppError, isUniqueConstraintError } from "@/server/lib/errors";
-import { jsonCodec } from "@/shared/json";
 import type {
   DeleteSavedKeywordTagInput,
   ExportSavedKeywordsInput,
@@ -10,28 +9,9 @@ import type {
   UpdateSavedKeywordTagInput,
   UpdateSavedKeywordTagsInput,
 } from "@/types/schemas/keywords";
-import type {
-  MonthlySearch,
-  SavedKeywordRow,
-  SavedKeywordTagSummary,
-} from "@/types/keywords";
+import type { SavedKeywordRow, SavedKeywordTagSummary } from "@/types/keywords";
 import { normalizeKeyword } from "./helpers";
-import { z } from "zod";
 import { t } from "@/shared/i18n";
-
-const monthlySearchSchema = z.object({
-  year: z.number().int().positive(),
-  month: z.number().int().min(1).max(12),
-  searchVolume: z.number().int().nonnegative(),
-});
-
-const monthlySearchesCodec = jsonCodec(z.array(monthlySearchSchema));
-
-function parseMonthlySearches(payload: string | null): MonthlySearch[] {
-  if (!payload) return [];
-  const result = monthlySearchesCodec.safeParse(payload);
-  return result.success ? result.data : [];
-}
 
 export async function saveKeywords(input: ResolvedSaveKeywordsInput) {
   /*
@@ -81,12 +61,7 @@ export async function saveKeywords(input: ResolvedSaveKeywordsInput) {
           keyword: key,
           locationCode: input.locationCode,
           languageCode: input.languageCode,
-          searchVolume: metric.searchVolume ?? null,
-          cpc: metric.cpc ?? null,
-          competition: metric.competition ?? null,
-          keywordDifficulty: metric.keywordDifficulty ?? null,
           intent: metric.intent ?? null,
-          monthlySearchesJson: JSON.stringify(metric.monthlySearches ?? []),
         });
       }),
     );
@@ -134,12 +109,6 @@ export async function getSavedKeywords(input: GetSavedKeywordsInput): Promise<{
     search: input.search,
     includeTerms: input.includeTerms,
     excludeTerms: input.excludeTerms,
-    minVolume: input.minVolume,
-    maxVolume: input.maxVolume,
-    minCpc: input.minCpc,
-    maxCpc: input.maxCpc,
-    minDifficulty: input.minDifficulty,
-    maxDifficulty: input.maxDifficulty,
     tagIds: input.tagIds,
     tagNames: input.tagNames,
     page: input.page,
@@ -170,12 +139,6 @@ export async function exportSavedKeywords(
       search: input.search,
       includeTerms: input.includeTerms,
       excludeTerms: input.excludeTerms,
-      minVolume: input.minVolume,
-      maxVolume: input.maxVolume,
-      minCpc: input.minCpc,
-      maxCpc: input.maxCpc,
-      minDifficulty: input.minDifficulty,
-      maxDifficulty: input.maxDifficulty,
       tagIds: input.tagIds,
       tagNames: input.tagNames,
       page,
@@ -238,12 +201,7 @@ function mapSavedKeywordRows(
     locationCode: row.locationCode,
     languageCode: row.languageCode,
     createdAt: row.createdAt,
-    searchVolume: metric?.searchVolume ?? null,
-    cpc: metric?.cpc ?? null,
-    competition: metric?.competition ?? null,
-    keywordDifficulty: metric?.keywordDifficulty ?? null,
     intent: metric?.intent ?? null,
-    monthlySearches: parseMonthlySearches(metric?.monthlySearches ?? null),
     fetchedAt: metric?.fetchedAt ?? null,
     tags: tags.map((tag) => ({
       id: tag.id,

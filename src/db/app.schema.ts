@@ -2,7 +2,6 @@ import {
   sqliteTable,
   text,
   integer,
-  real,
   uniqueIndex,
   primaryKey,
   index,
@@ -144,7 +143,7 @@ export const savedKeywordTagAssignments = sqliteTable(
   ],
 );
 
-// Latest cached metrics for a keyword within a project.
+// Latest agent-supplied search intent for a keyword within a project.
 // This is joined onto savedKeywords when rendering the saved keyword list.
 export const keywordMetrics = sqliteTable(
   "keyword_metrics",
@@ -156,12 +155,7 @@ export const keywordMetrics = sqliteTable(
     keyword: text("keyword").notNull(),
     locationCode: integer("location_code").notNull(),
     languageCode: text("language_code").notNull().default("en"),
-    searchVolume: integer("search_volume"),
-    cpc: real("cpc"),
-    competition: real("competition"),
-    keywordDifficulty: integer("keyword_difficulty"),
     intent: text("intent"),
-    monthlySearches: text("monthly_searches"),
     fetchedAt: text("fetched_at")
       .notNull()
       .default(sql`(current_timestamp)`),

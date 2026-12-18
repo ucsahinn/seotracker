@@ -63,12 +63,7 @@ describe("saved keyword metrics", () => {
       keyword: "çay demlemek",
       locationCode: 2792,
       languageCode: "tr",
-      searchVolume: 10,
-      cpc: null,
-      competition: null,
-      keywordDifficulty: null,
       intent: "informational",
-      monthlySearchesJson: "[]",
     });
 
     const { rows } = await KeywordResearchRepository.listSavedKeywordsByProject(

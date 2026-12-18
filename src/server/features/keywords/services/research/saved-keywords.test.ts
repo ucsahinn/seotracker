@@ -151,12 +151,7 @@ describe("saved keyword service", () => {
             keyword: "technical seo",
             locationCode: 2840,
             languageCode: "en",
-            searchVolume: 120,
-            cpc: 2.5,
-            competition: 0.2,
-            keywordDifficulty: 18,
             intent: "informational",
-            monthlySearches: null,
             fetchedAt: "2026-05-10T00:00:00.000Z",
           },
           tags: [

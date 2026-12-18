@@ -31,11 +31,6 @@ const snapshot: Parameters<typeof savedEvidenceExportRow>[1] = {
 };
 const row: SavedWatchlist["rows"][number] = {
   projectId: "p1",
-  searchVolume: null,
-  cpc: null,
-  competition: null,
-  keywordDifficulty: null,
-  monthlySearches: [],
   fetchedAt: null,
   clicks: null,
   impressions: null,

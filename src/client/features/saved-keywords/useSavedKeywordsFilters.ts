@@ -9,12 +9,6 @@ import {
 const FILTER_KEYS: Array<keyof SavedKeywordsFilterValues> = [
   "include",
   "exclude",
-  "minVol",
-  "maxVol",
-  "minCpc",
-  "maxCpc",
-  "minKd",
-  "maxKd",
 ];
 
 export function useSavedKeywordsFilters() {

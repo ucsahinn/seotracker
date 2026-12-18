@@ -3,23 +3,11 @@ import { TAG_COLOR_KEYS } from "@/shared/tag-colors";
 
 const savedKeywordTagSchema = z.string().trim().min(1).max(64);
 const tagColorSchema = z.enum(TAG_COLOR_KEYS);
-const savedKeywordSortFields = [
-  "createdAt",
-  "keyword",
-  "searchVolume",
-  "cpc",
-  "competition",
-  "keywordDifficulty",
-  "fetchedAt",
-] as const;
+const savedKeywordSortFields = ["createdAt", "keyword", "fetchedAt"] as const;
 const sortDirs = ["asc", "desc"] as const;
 
 export const savedKeywordMetricSchema = z.object({
   keyword: z.string().min(1).max(512),
-  searchVolume: z.number().int().nonnegative().nullable().optional(),
-  cpc: z.number().nonnegative().nullable().optional(),
-  competition: z.number().min(0).max(1).nullable().optional(),
-  keywordDifficulty: z.number().int().min(0).max(100).nullable().optional(),
   intent: z
     .enum([
       "informational",
@@ -29,15 +17,6 @@ export const savedKeywordMetricSchema = z.object({
       "unknown",
     ])
     .nullable()
-    .optional(),
-  monthlySearches: z
-    .array(
-      z.object({
-        year: z.number().int().positive(),
-        month: z.number().int().min(1).max(12),
-        searchVolume: z.number().int().nonnegative(),
-      }),
-    )
     .optional(),
 });
 
@@ -68,12 +47,6 @@ export const getSavedKeywordsSchema = z.object({
   search: z.string().trim().max(200).optional(),
   includeTerms: z.array(z.string().trim().min(1)).max(20).optional(),
   excludeTerms: z.array(z.string().trim().min(1)).max(20).optional(),
-  minVolume: z.number().int().nonnegative().nullable().optional(),
-  maxVolume: z.number().int().nonnegative().nullable().optional(),
-  minCpc: z.number().nonnegative().nullable().optional(),
-  maxCpc: z.number().nonnegative().nullable().optional(),
-  minDifficulty: z.number().int().min(0).max(100).nullable().optional(),
-  maxDifficulty: z.number().int().min(0).max(100).nullable().optional(),
   tagIds: z.array(z.string().min(1)).max(50).optional(),
   tagNames: z.array(savedKeywordTagSchema).max(50).optional(),
   page: z.number().int().positive().default(1),

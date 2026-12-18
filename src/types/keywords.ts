@@ -5,12 +5,6 @@ export type KeywordIntent =
   | "navigational"
   | "unknown";
 
-export type MonthlySearch = {
-  year: number;
-  month: number;
-  searchVolume: number;
-};
-
 export type SavedKeywordRow = {
   id: string;
   projectId: string;
@@ -18,12 +12,7 @@ export type SavedKeywordRow = {
   locationCode: number;
   languageCode: string;
   createdAt: string;
-  searchVolume: number | null;
-  cpc: number | null;
-  competition: number | null;
-  keywordDifficulty: number | null;
   intent: string | null;
-  monthlySearches: MonthlySearch[];
   fetchedAt: string | null;
   tags: SavedKeywordTag[];
 };
