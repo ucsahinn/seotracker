@@ -229,6 +229,11 @@ describe("insertCrawledBatch page signals", () => {
     expect(pages[0]?.anchors).toEqual([
       { targetUrl: "https://example.com/a", anchor: "Pricing" },
     ]);
+    expect(await AuditRepository.getAnchorsForPage("n1", "an1")).toEqual([
+      { targetUrl: "https://example.com/a", anchor: "Pricing" },
+    ]);
+    // A page id read through another audit's id is not leaked.
+    expect(await AuditRepository.getAnchorsForPage("other", "an1")).toEqual([]);
   });
 
   it("leaves the signal columns empty for a page with no analyzed HTML", async () => {

@@ -1137,4 +1137,12 @@ export const frAudit: Catalog = {
   "Tarama sınırı kaydedilmemiş.":
     "La limite d’exploration n’a pas été enregistrée.",
   "Kapsam ayrıntıları": "Détails du périmètre",
+  "Bağlantı metinleri": "Textes de lien",
+  "Bağlantı metinleri yüklenemedi.":
+    "Impossible de charger les textes de lien.",
+  "Bu denetimde bağlantı metni kaydedilmedi":
+    "Aucun texte de lien n'a été enregistré dans cet audit",
+  Metin: "Texte",
+  "{count} site içi bağlantının metinlerini göster":
+    "Afficher les textes de {count} liens internes",
 };

@@ -20,6 +20,7 @@ import {
 } from "@/client/features/audit/results/AuditResultsTableFilters";
 import {
   EMPTY_PAGES_FILTERS,
+  type PageRow,
   type PagesFilters,
 } from "@/client/features/audit/results/AuditResultsTableFilterLogic";
 import {
@@ -27,11 +28,12 @@ import {
   predominantHost,
 } from "@/client/features/audit/results/pagesColumns";
 import { PagesSummary } from "@/client/features/audit/results/PagesSummary";
+import { PageAnchorsModal } from "@/client/features/audit/results/PageAnchorsModal";
 import { t } from "@/shared/i18n";
 
 export function PagesTable({
   pages,
-  startUrl,
+  audit,
   issues,
   filters,
   onFiltersChange,
@@ -40,10 +42,12 @@ export function PagesTable({
   scopeLabel,
   onClearScope,
   siteFacts,
+  projectId,
 }: {
+  projectId: string;
+  audit: AuditResultsData["audit"];
   siteFacts?: AuditResultsData["siteFacts"];
   pages: AuditResultsData["pages"];
-  startUrl: string;
   issues: AuditResultsData["issues"];
   /*
    * Filter state is owned by `ResultsView`, not here.
@@ -62,6 +66,7 @@ export function PagesTable({
   onClearScope: () => void;
 }) {
   const [showFilters, setShowFilters] = useState(false);
+  const [anchorPage, setAnchorPage] = useState<PageRow | null>(null);
   // URL order reads as a site inventory; status-first would open the table
   // on its most boring rows (redirects) whenever a site has no errors.
   const [sorting, setSorting] = useState<SortingState>([
@@ -96,10 +101,11 @@ export function PagesTable({
   const columns = useMemo(
     () =>
       buildPagesColumns({
-        canonicalHost: predominantHost(pages, startUrl),
+        canonicalHost: predominantHost(pages, audit.startUrl),
         missingTitlePageIds,
         issueCountByPageId,
         onShowIssues,
+        onShowAnchors: setAnchorPage,
         sitemapFound,
         sitemapPartial,
       }),
@@ -108,7 +114,7 @@ export function PagesTable({
       missingTitlePageIds,
       onShowIssues,
       pages,
-      startUrl,
+      audit.startUrl,
       sitemapFound,
       sitemapPartial,
     ],
@@ -131,6 +137,15 @@ export function PagesTable({
 
   return (
     <div className="space-y-3">
+      {anchorPage ? (
+        <PageAnchorsModal
+          projectId={projectId}
+          auditId={audit.id}
+          pageId={anchorPage.id}
+          pageUrl={anchorPage.url}
+          onClose={() => setAnchorPage(null)}
+        />
+      ) : null}
       <PagesSummary
         pages={pages}
         filters={filters}

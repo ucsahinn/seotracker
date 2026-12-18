@@ -1134,4 +1134,11 @@ export const deAudit: Catalog = {
   "Tarama sınırı: {count} sayfa": "Crawling-Limit: {count} Seiten",
   "Tarama sınırı kaydedilmemiş.": "Das Crawling-Limit wurde nicht gespeichert.",
   "Kapsam ayrıntıları": "Details zum Prüfumfang",
+  "Bağlantı metinleri": "Linktexte",
+  "Bağlantı metinleri yüklenemedi.": "Linktexte konnten nicht geladen werden.",
+  "Bu denetimde bağlantı metni kaydedilmedi":
+    "In diesem Audit wurden keine Linktexte erfasst",
+  Metin: "Text",
+  "{count} site içi bağlantının metinlerini göster":
+    "Linktexte von {count} internen Links anzeigen",
 };

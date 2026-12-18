@@ -37,6 +37,7 @@ function SitemapCells({ sitemapPartial }: { sitemapPartial: boolean }) {
       missingTitlePageIds: new Set(),
       issueCountByPageId: new Map(),
       onShowIssues: () => {},
+      onShowAnchors: () => {},
       sitemapFound: true,
       sitemapPartial,
     }),

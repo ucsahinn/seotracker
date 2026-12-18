@@ -197,4 +197,11 @@ export const itAppSupplemental: Catalog = {
   "İlgili ayarlar": "Impostazioni correlate",
   Kaynaklar: "Risorse",
   "{count} okunmamış": "{count} da leggere",
+  "Bağlantı metinleri": "Testi dei link",
+  "Bağlantı metinleri yüklenemedi.": "Impossibile caricare i testi dei link.",
+  "Bu denetimde bağlantı metni kaydedilmedi":
+    "In questo audit non è stato registrato alcun testo dei link",
+  Metin: "Testo",
+  "{count} site içi bağlantının metinlerini göster":
+    "Mostra i testi di {count} link interni",
 };

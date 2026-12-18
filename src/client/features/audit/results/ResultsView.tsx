@@ -8,11 +8,6 @@ import { TodoView } from "@/client/features/audit/results/TodoView";
 import { FactsView } from "@/client/features/audit/results/FactsView";
 import { useAuditOverview } from "@/client/features/audit/results/useAuditOverview";
 import type { AuditCategory } from "@/shared/auditCategory";
-import type { getAuditIndexCoverage } from "@/serverFunctions/indexCoverage";
-
-type CoverageRow = Awaited<
-  ReturnType<typeof getAuditIndexCoverage>
->["rows"][number];
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ShieldAlert } from "lucide-react";
 import {
@@ -21,7 +16,10 @@ import {
   exportPages,
   exportPerformance,
 } from "@/client/features/audit/results/export";
-import type { AuditResultsData } from "@/client/features/audit/results/types";
+import type {
+  AuditResultsData,
+  CoverageRow,
+} from "@/client/features/audit/results/types";
 import type { AuditTab as ResultsTab } from "@/types/schemas/audit";
 import { IndexCoverageView } from "@/client/features/audit/results/IndexCoverageView";
 import { SitemapStatusPanel } from "@/client/features/gsc/SitemapStatusPanel";
@@ -114,15 +112,6 @@ export function ResultsView({
         .length,
     [pages],
   );
-  /*
-   * Distinct pages, matching what every issue row already claims.
-   *
-   * Link-level checks write one row per occurrence, so `issues.length` is a
-   * record count. The group rows were corrected to count pages; the tab
-   * label and the stat above them were not, which left the three biggest
-   * numbers on the screen disagreeing -- and the groups visibly failing to
-   * sum to the header.
-   */
   /*
    * Owned here so the export menu and the table agree on what "these rows"
    * means. See the note on `PagesTable`'s props.
@@ -382,9 +371,10 @@ export function ResultsView({
               )}
               {activeTab === "pages" && (
                 <PagesTable
+                  projectId={projectId}
                   siteFacts={data.siteFacts}
                   pages={pages}
-                  startUrl={audit.startUrl}
+                  audit={audit}
                   issues={issues}
                   filters={pagesFilters}
                   onFiltersChange={setPagesFilters}

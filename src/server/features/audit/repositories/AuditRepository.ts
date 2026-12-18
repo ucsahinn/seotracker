@@ -310,6 +310,26 @@ async function searchPagesForAudit(
   };
 }
 
+/**
+ * The stored internal link texts of one page of this audit. Scoped by audit id
+ * as well as page id so a page id from another audit reads as empty.
+ */
+async function getAnchorsForPage(auditId: string, pageId: string) {
+  return db
+    .select({
+      targetUrl: auditPageAnchors.targetUrl,
+      anchor: auditPageAnchors.anchor,
+    })
+    .from(auditPageAnchors)
+    .where(
+      and(
+        eq(auditPageAnchors.auditId, auditId),
+        eq(auditPageAnchors.pageId, pageId),
+      ),
+    )
+    .orderBy(asc(auditPageAnchors.targetUrl));
+}
+
 /** URLs for a handful of page ids (one Lighthouse wave); ids are few, so one IN list stays under D1's bound-parameter limit. */
 async function getPageUrlsByIds(auditId: string, ids: string[]) {
   if (ids.length === 0) return [];
@@ -441,6 +461,7 @@ export const AuditRepository = {
   getIssuesForAudit,
   getPagesForAudit,
   searchPagesForAudit,
+  getAnchorsForPage,
   getPageUrlsByIds,
   countPagesByFetchClass,
   hasPagesForAudit,

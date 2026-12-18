@@ -2378,4 +2378,11 @@ export const enAudit: Catalog = {
   "Tarama sınırı kaydedilmemiş.": "The crawl limit was not recorded.",
   "Kapsam ayrıntıları": "Scope details",
   "Tarama bittikten sonra çalışır.": "Runs after the crawl finishes.",
+  "Bağlantı metinleri": "Link texts",
+  "Bağlantı metinleri yüklenemedi.": "Link texts could not be loaded.",
+  "Bu denetimde bağlantı metni kaydedilmedi":
+    "No link texts were recorded in this audit",
+  Metin: "Text",
+  "{count} site içi bağlantının metinlerini göster":
+    "Show the link texts of {count} internal links",
 };

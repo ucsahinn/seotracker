@@ -72,6 +72,7 @@ export function buildPagesColumns({
   missingTitlePageIds,
   issueCountByPageId,
   onShowIssues,
+  onShowAnchors,
   sitemapFound,
   sitemapPartial,
 }: {
@@ -88,6 +89,8 @@ export function buildPagesColumns({
   issueCountByPageId: Map<string, number>;
   /** Opens the issues tab filtered to this page. */
   onShowIssues: (url: string) => void;
+  /** Opens the link texts this page uses for its internal links. */
+  onShowAnchors: (page: PageRow) => void;
 }): ColumnDef<PageRow>[] {
   const columns: ColumnDef<PageRow>[] = [
     pageColumnHelper.accessor("url", {
@@ -248,9 +251,26 @@ export function buildPagesColumns({
       ),
       cell: ({ row }) => {
         if (!hasAnalyzedContent(row.original)) return <EmptyCell />;
+        const internal = row.original.internalLinkCount;
         return (
           <span className="whitespace-nowrap text-xs">
-            {formatCount(row.original.internalLinkCount)}
+            {internal > 0 ? (
+              <button
+                type="button"
+                aria-label={t(
+                  "{count} site içi bağlantının metinlerini göster",
+                  {
+                    count: internal,
+                  },
+                )}
+                onClick={() => onShowAnchors(row.original)}
+                className="link link-hover"
+              >
+                {formatCount(internal)}
+              </button>
+            ) : (
+              formatCount(internal)
+            )}
             <span className="text-subtle"> · </span>
             <span className="text-muted">
               {formatCount(row.original.externalLinkCount)}

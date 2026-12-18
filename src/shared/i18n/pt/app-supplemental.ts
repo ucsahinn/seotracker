@@ -198,4 +198,12 @@ export const ptAppSupplemental: Catalog = {
   "İlgili ayarlar": "Configurações relacionadas",
   Kaynaklar: "Recursos",
   "{count} okunmamış": "{count} não lidas",
+  "Bağlantı metinleri": "Textos de link",
+  "Bağlantı metinleri yüklenemedi.":
+    "Não foi possível carregar os textos de link.",
+  "Bu denetimde bağlantı metni kaydedilmedi":
+    "Nenhum texto de link foi registrado nesta auditoria",
+  Metin: "Texto",
+  "{count} site içi bağlantının metinlerini göster":
+    "Mostrar os textos de {count} links internos",
 };

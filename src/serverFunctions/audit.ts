@@ -3,12 +3,14 @@ import { waitUntil } from "cloudflare:workers";
 import { requireOrgPermission } from "@/server/auth/org-gate";
 import { AuditService } from "@/server/features/audit/services/AuditService";
 import { getAuditFreshness } from "@/server/features/audit/services/auditFreshness";
+import { getAuditPageAnchors as readAuditPageAnchors } from "@/server/features/audit/services/auditPageAnchors";
 import { getAuditInsights as readAuditInsights } from "@/server/features/audit/services/auditInsights";
 import { captureServerEvent } from "@/server/lib/observability";
 import { requireProjectContext } from "@/serverFunctions/middleware";
 import {
   deleteAuditSchema,
   getAuditHistorySchema,
+  getAuditPageAnchorsSchema,
   getAuditResultsSchema,
   getAuditStatusSchema,
   getCrawlProgressSchema,
@@ -69,6 +71,13 @@ export const getAuditInsights = createServerFn({ method: "POST" })
   .validator(getAuditResultsSchema)
   .handler(async ({ data, context }) =>
     readAuditInsights({ projectId: context.projectId, auditId: data.auditId }),
+  );
+
+export const getAuditPageAnchors = createServerFn({ method: "POST" })
+  .middleware(requireProjectContext)
+  .validator(getAuditPageAnchorsSchema)
+  .handler(({ data, context }) =>
+    readAuditPageAnchors(data.auditId, context.projectId, data.pageId),
   );
 
 export const getAuditHistory = createServerFn({ method: "POST" })

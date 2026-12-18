@@ -31,6 +31,12 @@ export const getAuditResultsSchema = z.object({
   auditId: z.string().min(1),
 });
 
+export const getAuditPageAnchorsSchema = z.object({
+  projectId: z.string().min(1),
+  auditId: z.string().min(1),
+  pageId: z.string().min(1),
+});
+
 export const getAuditHistorySchema = z.object({
   projectId: z.string().min(1),
 });
