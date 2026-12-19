@@ -40,9 +40,11 @@ Si vous n’avez pas de clé PageSpeed (le code gratuit que Google fournit pour 
 - **Vérifications (N)** : toutes les vérifications, par catégorie. Chacune apparaît comme réussie, échouée ou non mesurée. Pour les non mesurées, la raison est indiquée.
 - **Instantané** : le site au-delà de ses pages. Par exemple le certificat, l’enregistrement du nom de domaine, le DNS et un aperçu du site.
 - **Pages présentant des problèmes (N)** : regroupe les problèmes. Ouvrez une carte pour voir la cause, les adresses concernées et la boîte **Comment le corriger**. Vous pouvez chercher dans les adresses.
-- **Pages (N)** : chaque page explorée. Filtres rapides : **Indexation bloquée**, **Lent** (plus d’une seconde), **Texte alternatif manquant**, **Absente du sitemap**. Cliquez sur le nombre de liens internes d’une page pour ouvrir la fenêtre **Textes des liens** (colonnes **Texte** et **Page cible**). Les nouveaux audits enregistrent jusqu’à 100 liens internes par page ; les liens composés uniquement d’une icône sont omis. Les anciens audits n’ont pas de textes enregistrés et la fenêtre l’indique.
+- **Pages (N)** : chaque page explorée. Filtres rapides : **Indexation bloquée**, **Lent** (plus d’une seconde), **Texte alternatif manquant**, **Absente du sitemap**. Cliquez sur le nombre de liens internes d’une page pour ouvrir la fenêtre **Textes de lien** (colonnes **Texte** et **Page cible**). Les nouveaux audits enregistrent jusqu’à 100 liens internes par page ; les liens composés uniquement d’une icône sont omis. Les anciens audits n’ont pas de textes enregistrés et la fenêtre l’indique.
 - **État de l’indexation** : la réponse de Google pour chaque page. Elle est décrite dans un guide à part. Si le site audité n’appartient pas à la propriété Search Console du projet, cet onglet n’affiche pas de données Google et l’écran en explique la raison.
 - **Vitesse (N)** : n’apparaît que si la mesure de vitesse était activée. Si certaines pages n’ont pas pu être mesurées, le nombre s’écrit « 10/12 ».
+
+![Fenêtre Textes de lien : trois liens internes d’une page dans les colonnes Texte et Page cible](/assets/kb/baglanti-metinleri-fr.png)
 
 Le menu **Exporter** en haut à droite donne la liste de l’onglet ouvert en **Exporter vers Google Sheets**, **CSV** ou **JSON**. Si un filtre est actif, seules les lignes visibles partent.
 

@@ -44,6 +44,8 @@ Ohne [PageSpeed-Schlüssel](/docs/pagespeed-anahtari/) misst die App höchstens 
 - **Indexstatus**: Googles Antwort zu jeder Seite, beschrieben unter [Indexstatus](/docs/dizin-durumu/). Gehört die geprüfte Website nicht zur Search-Console-Property des Projekts, zeigt dieser Reiter keine Google-Daten, und der Bildschirm erklärt den Grund.
 - **Geschwindigkeit (N)**: erscheint nur, wenn die Geschwindigkeitsmessung an war. Konnten nicht alle Seiten gemessen werden, steht dort zum Beispiel „10/12“.
 
+![Fenster Linktexte: drei interne Links einer Seite in den Spalten Text und Zielseite](/assets/kb/baglanti-metinleri-de.png)
+
 Das Menü **Exportieren** oben rechts gibt die Liste des offenen Reiters nach Google Tabellen, als CSV oder als JSON aus. Bei aktivem Filter werden nur die sichtbaren Zeilen exportiert.
 
 ## Die drei Zustände der Punktzahl

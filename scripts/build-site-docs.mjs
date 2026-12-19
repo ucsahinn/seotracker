@@ -158,6 +158,25 @@ function render(markdown, warn, locale) {
       i += 1;
       continue;
     }
+    // A screenshot on its own line. Only site-local PNGs: their size is read
+    // from the file so the page does not shift while the image loads.
+    const img = /^!\[([^\]]+)\]\((\/assets\/[^)\s]+\.png)\)\s*$/.exec(line);
+    if (img) {
+      flushPara();
+      const file = path.join(siteDir, img[2]);
+      if (!fs.existsSync(file)) {
+        warn(`missing image ${img[2]}`);
+      } else {
+        const head = fs.readFileSync(file).subarray(16, 24);
+        const width = head.readUInt32BE(0);
+        const height = head.readUInt32BE(4);
+        html.push(
+          `<figure class="shot"><a href="${img[2]}"><img src="${img[2]}" alt="${escapeHtml(img[1])}" width="${width}" height="${height}" loading="lazy" decoding="async"></a></figure>`,
+        );
+      }
+      i += 1;
+      continue;
+    }
     if (/^```/.test(line)) {
       flushPara();
       const code = [];

@@ -40,9 +40,11 @@ Se você não tem uma chave do PageSpeed (a chave gratuita que o Google fornece 
 - **Verificações (N)**: todas as verificações, por categoria. Cada uma aparece como aprovada, reprovada ou não medida. Para as não medidas, o motivo é indicado.
 - **Dados instantâneos**: o site para além das suas páginas. Coisas como o certificado, o registro do domínio, o DNS e uma prévia do site.
 - **Páginas com problemas (N)**: agrupa os problemas. Abra um cartão para ver a causa, os endereços afetados e a caixa **Como corrigir**. Dá para pesquisar nos endereços.
-- **Páginas (N)**: cada página rastreada. Filtros rápidos: **Indexação bloqueada**, **Lento** (mais de 1 segundo), **Texto alternativo ausente**, **Não está no sitemap**. Clique na contagem de links internos de uma página para abrir a janela **Textos dos links**, com as colunas **Texto** e **Página de destino**. Auditorias novas guardam até 100 links internos por página; links só com ícone são omitidos. Auditorias antigas não têm textos guardados e a janela avisa.
+- **Páginas (N)**: cada página rastreada. Filtros rápidos: **Indexação bloqueada**, **Lento** (mais de 1 segundo), **Texto alternativo ausente**, **Não está no sitemap**. Clique na contagem de links internos de uma página para abrir a janela **Textos de link**, com as colunas **Texto** e **Página-alvo**. Auditorias novas guardam até 100 links internos por página; links só com ícone são omitidos. Auditorias antigas não têm textos guardados e a janela avisa.
 - **Status de indexação**: a resposta do Google para cada página. Ela é explicada em um guia próprio. Se o site auditado não pertence à propriedade do Search Console do projeto, esta guia não mostra dados do Google e a tela explica o motivo.
 - **Velocidade (N)**: só aparece se a medição de velocidade estava ligada. Se algumas páginas não puderam ser medidas, o número aparece como "10/12".
+
+![Janela Textos de link: três links internos de uma página nas colunas Texto e Página-alvo](/assets/kb/baglanti-metinleri-pt.png)
 
 O menu **Exportar** no alto à direita entrega a lista da guia aberta como **Exportar para Sheets**, **CSV** ou **JSON**. Se um filtro estiver ativo, só as linhas visíveis saem.
 

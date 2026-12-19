@@ -52,3 +52,23 @@ it.each(["ready", "unsupported", "unavailable", undefined] as const)(
     else expect(link).toBeNull();
   },
 );
+
+it("says the latest version is unverified when the first check fails", () => {
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false, staleTime: Infinity } },
+  });
+  client.setQueryData(["updateStatus"], {
+    enabled: true,
+    installKind: "docker",
+    outcome: "error",
+    latestVersion: null,
+  });
+  render(
+    <QueryClientProvider client={client}>
+      <UpdateSection version="0.8.3" />
+    </QueryClientProvider>,
+  );
+  expect(screen.getByRole("alert").textContent).toBe(
+    "Son kontrol başarısız oldu: GitHub'a ulaşılamadı. Güncel sürüm doğrulanamadı.",
+  );
+});

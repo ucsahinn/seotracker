@@ -40,9 +40,11 @@ Senza la chiave PageSpeed (il codice gratuito che Google dà per la misurazione 
 - **Verifiche (N)**: tutti i controlli, per categoria. Ognuno compare come superato, fallito o non misurato. Per quelli non misurati è indicato il motivo.
 - **Dati immediati**: il sito al di là delle sue pagine. Per esempio il certificato, la registrazione del dominio, il DNS e un'anteprima del sito.
 - **Pagine con problemi (N)**: raggruppa i problemi. Aprendo una scheda si vedono la causa, gli indirizzi interessati e il riquadro **Come risolverlo**. Si può cercare negli indirizzi.
-- **Pagine (N)**: ogni pagina scansionata. Filtri rapidi: **Indicizzazione bloccata**, **Lento** (oltre 1 secondo), **Testo alternativo mancante**, **Non nella sitemap**. Facendo clic sul numero di link interni di una pagina si apre la finestra **Testi dei link**, con le colonne **Testo** e **Pagina di destinazione**. I nuovi audit salvano fino a 100 link interni per pagina; i link composti solo da un’icona sono omessi. Gli audit più vecchi non hanno testi salvati e la finestra lo segnala.
+- **Pagine (N)**: ogni pagina scansionata. Filtri rapidi: **Indicizzazione bloccata**, **Lento** (oltre 1 secondo), **Testo alternativo mancante**, **Non nella sitemap**. Facendo clic sul numero di link interni di una pagina si apre la finestra **Testi dei link**, con le colonne **Testo** e **Pagina obiettivo**. I nuovi audit salvano fino a 100 link interni per pagina; i link composti solo da un’icona sono omessi. Gli audit più vecchi non hanno testi salvati e la finestra lo segnala.
 - **Stato dell'indicizzazione**: la risposta di Google per ogni pagina. È descritta in una guida a parte. Se il sito controllato non appartiene alla proprietà Search Console del progetto, questa scheda non mostra dati di Google e la schermata ne spiega il motivo.
 - **Velocità (N)**: compare solo se la misurazione della velocità era attiva. Se alcune pagine non sono state misurate, il numero compare come "10/12".
+
+![Finestra Testi dei link: tre link interni di una pagina nelle colonne Testo e Pagina obiettivo](/assets/kb/baglanti-metinleri-it.png)
 
 Il menu **Esporta** in alto a destra dà l'elenco della scheda aperta come **Esporta in Fogli Google**, **CSV** o **JSON**. Se un filtro è attivo, partono solo le righe visibili.
 

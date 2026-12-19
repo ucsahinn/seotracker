@@ -44,6 +44,8 @@ Without a [PageSpeed key](/docs/pagespeed-anahtari/), speed measurement covers a
 - **Index status**: Google's answer for each page. It is covered in its own guide. If the audited site does not belong to the project's Search Console property, this tab does not show Google data and the screen explains why.
 - **Speed (N)**: appears only if speed measurement was on. If some pages could not be measured, the number is written like "10/12".
 
+![Link texts window: three internal links of a page in the Text and Target page columns](/assets/kb/baglanti-metinleri-en.png)
+
 The **Export** menu at the top right exports the open tab as **Export to Sheets**, **CSV** or **JSON**. With a filter on, only the visible rows are exported.
 
 ## The three states of the score

@@ -46,6 +46,8 @@ Projede birden çok site denetlenmişse listenin üstünde bir site seçici çı
 - **Dizin durumu**: Google'ın her sayfa için yanıtı. [Dizin durumu](/docs/dizin-durumu/) sayfasında anlatılır. Denetlenen site projenin Search Console mülküne ait değilse bu sekmede Google verisi gösterilmez ve ekran bunu açıklar.
 - **Hız (N)**: yalnızca hız ölçümü açıksa görünür. Ölçülemeyen sayfa varsa sayı "10/12" gibi yazılır.
 
+![Bağlantı metinleri penceresi: Metin ve Hedef sayfa sütunlarında bir sayfanın üç iç bağlantısı](/assets/kb/baglanti-metinleri-tr.png)
+
 Sağ üstteki **Dışa aktar** menüsü açık sekmenin listesini **E-Tablolar'a aktar**, **CSV** ya da **JSON** olarak verir. Süzgeç seçiliyse yalnızca görünen satırlar gider.
 
 ## Puanın üç durumu

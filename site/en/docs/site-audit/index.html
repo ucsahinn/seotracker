@@ -590,6 +590,16 @@
         overflow-x: auto;
         margin: 0 0 22px;
       }
+      article .shot {
+        margin: 0 0 22px;
+      }
+      article .shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        border: 1px solid var(--hairline);
+      }
       article table {
         border-collapse: collapse;
         width: 100%;
@@ -1232,6 +1242,7 @@
 <ul><li>In the middle, the <strong>Site score</strong> and a rating word beside it: <strong>Excellent</strong>, <strong>Good</strong>, <strong>Average</strong> or <strong>Poor</strong>.</li><li>Below it, a coverage line: &quot;Score based on the 142 checks that were measured. 38 checks could not be measured.&quot; The question mark beside it explains how the score is worked out.</li><li>A one-sentence verdict. If the score is held at a limit, it says why.</li><li><strong>URLs found: N, crawled: M</strong>. How many addresses the crawl found on the site and how many it opened. If the audit stopped at the page limit you chose, a note says &quot;The audit was limited to N pages; the site may have more pages.&quot; The score still applies to the pages crawled.</li><li>Lines for heavy categories that could not be measured. For example &quot;Speed not measured: the PageSpeed quota ran out&quot;.</li><li>Four counters: <strong>Critical issues</strong>, <strong>Improvements</strong> (warnings and info), <strong>Checks passed</strong> and <strong>Not measured</strong>.</li><li><strong>Category scores</strong>: Crawling, Content, Indexing, Speed, Security, Accessibility, Social and structured data. The lowest is at the top. If you click a category, the <strong>Checks</strong> tab opens on that category. A category nothing could be measured in says &quot;Not measured&quot;. One that was partly measured says &quot;Partial data&quot;.</li><li><strong>Score history</strong>: the scores of the latest audits of the same site. It appears once two audits have a score. Grey bars are partial scores. Audits that got no score are not on the chart, and a line below says how many there are.</li></ul>
 <p><strong>Tabs.</strong></p>
 <ul><li><strong>To-do (N)</strong>: the jobs, starting with the one that adds the most points. Each job shows the points you would gain, a &quot;Small task&quot;, &quot;Medium task&quot; or &quot;Large task&quot; label and a <strong>How to fix it</strong> box. If Search Console is connected, the order also takes the clicks of the affected pages into account.</li><li><strong>Checks (N)</strong>: every check, by category. Each shows as passed, failed or not measured. For those not measured, the reason is written.</li><li><strong>Instant data</strong>: site-level facts beyond individual pages, such as the SSL certificate, domain registration, DNS and a preview of the site.</li><li><strong>Pages with issues (N)</strong>: groups the problems. Open a card to see the cause, the affected addresses and the <strong>How to fix it</strong> box. You can search the addresses.</li><li><strong>Pages (N)</strong>: every page that was crawled. Quick filters: <strong>Blocked from indexing</strong>, <strong>Slow</strong> (more than 1 second), <strong>Missing alt text</strong>, <strong>Not in sitemap</strong>. Click a page's internal link count to open the <strong>Link texts</strong> window: its internal links with their link text, in <strong>Text</strong> and <strong>Target page</strong> columns. New audits store up to 100 internal links per page; icon-only links are omitted. Older audits have no stored link texts, and the window says so.</li><li><strong>Index status</strong>: Google's answer for each page. It is covered in its own guide. If the audited site does not belong to the project's Search Console property, this tab does not show Google data and the screen explains why.</li><li><strong>Speed (N)</strong>: appears only if speed measurement was on. If some pages could not be measured, the number is written like &quot;10/12&quot;.</li></ul>
+<figure class="shot"><a href="/assets/kb/baglanti-metinleri-en.png"><img src="/assets/kb/baglanti-metinleri-en.png" alt="Link texts window: three internal links of a page in the Text and Target page columns" width="1344" height="664" loading="lazy" decoding="async"></a></figure>
 <p>The <strong>Export</strong> menu at the top right exports the open tab as <strong>Export to Sheets</strong>, <strong>CSV</strong> or <strong>JSON</strong>. With a filter on, only the visible rows are exported.</p>
 <h2 id="the-three-states-of-the-score">The three states of the score</h2>
 <p><strong>Full score.</strong> When most of the checks were measured, it comes with a rating word. Read the score by these ranges: 90 and above is Excellent, 70 and above Good, 50 and above Average, below that Poor.</p>
