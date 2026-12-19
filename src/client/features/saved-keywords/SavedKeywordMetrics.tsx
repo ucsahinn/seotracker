@@ -16,9 +16,16 @@ export function SavedChange({ row }: { row?: SavedEvidence }) {
           : "text-muted"
       }
     >
-      {change
-        ? (!change.neutral ? (change.improved ? "↑ " : "↓ ") : "") + change.text
-        : t("Karşılaştırma yok")}
+      {change ? (
+        <>
+          {!change.neutral ? (
+            <span aria-hidden="true">{change.improved ? "↑ " : "↓ "}</span>
+          ) : null}
+          {change.text}
+        </>
+      ) : (
+        t("Karşılaştırma yok")
+      )}
     </span>
   );
 }

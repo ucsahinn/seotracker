@@ -55,7 +55,9 @@ export function PanelRefreshStatus({ refresh }: { refresh: Refresh }) {
                   })
                 : null}
       </span>
-      {sources ? <HelpTip label={t("Veri hakkında")}>{sources}</HelpTip> : null}
+      {sources ? (
+        <HelpTip label={t("Veri ayrıntıları")}>{sources}</HelpTip>
+      ) : null}
     </span>
   );
 }

@@ -1,3 +1,5 @@
+import { useCallback } from "react";
+import type { SavedKeywordRow } from "@/types/keywords";
 import { SavedKeywordsStatus } from "./SavedKeywordsStatus";
 import { PageShell } from "@/client/components/PageShell";
 import { copyText } from "@/client/lib/copyText";
@@ -109,6 +111,21 @@ export function SavedKeywordsPage(props: SavedPageProps) {
         })
       }
     />
+  );
+  // Stable callbacks: the table's columns depend on them, and a new column
+  // set remounts every cell, which drops the focus a closing dialog returns.
+  const onRemoveRow = useCallback(
+    (row: SavedKeywordRow) => {
+      if (!stale) {
+        setConfirmedIds([row.id]);
+        setRemoving(row);
+      }
+    },
+    [stale, setConfirmedIds, setRemoving],
+  );
+  const onInspectRow = useCallback(
+    (row: SavedKeywordRow) => setDetailId(row.id),
+    [setDetailId],
   );
   return (
     <PageShell>
@@ -245,13 +262,8 @@ export function SavedKeywordsPage(props: SavedPageProps) {
               onClear={clear}
               onRowSelectionChange={setRowSelection}
               onSortingChange={onSortingChange}
-              onRemove={(row) => {
-                if (!stale) {
-                  setConfirmedIds([row.id]);
-                  setRemoving(row);
-                }
-              }}
-              onInspect={(row) => setDetailId(row.id)}
+              onRemove={onRemoveRow}
+              onInspect={onInspectRow}
             />
           )}
         </div>
