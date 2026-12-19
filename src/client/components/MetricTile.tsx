@@ -187,6 +187,16 @@ export function MetricTile({
     <Link
       to={href.to}
       params={{ projectId: href.projectId }}
+      // Chromium computed no name from content for tiles whose delta is a
+      // worded, titled span; spell out what the tile shows instead.
+      aria-label={
+        typeof delta === "object" &&
+        delta !== null &&
+        typeof value === "string" &&
+        typeof label === "string"
+          ? [label, value, delta.text].join(" ")
+          : undefined
+      }
       style={style}
       data-metric={metric}
       className={`${frame} transition-colors hover:bg-base-200/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary`}
