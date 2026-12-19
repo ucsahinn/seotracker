@@ -42,8 +42,7 @@ export function SavedArchiveDetail({
               value: "Google Web",
               hint: (
                 <>
-                  {data.siteUrl ?? t("Bilinmiyor")}
-                  <br />
+                  {data.siteUrl ?? t("Bilinmiyor")} <br />
                   {data.timeZone}
                 </>
               ),

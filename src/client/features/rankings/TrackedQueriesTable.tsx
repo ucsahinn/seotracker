@@ -133,8 +133,8 @@ export function TrackedQueriesTable({
                 </span>
                 <span className="grid grid-cols-3 gap-x-3 gap-y-2">
                   <Stat label={t("Ortalama sıra")}>
-                    {formatDecimal(row.position)}
-                    <span className="ml-1 text-xs text-muted">
+                    {formatDecimal(row.position)}{" "}
+                    <span className="text-xs text-muted">
                       {BAND_LABELS[bandOf(row.position)]}
                     </span>
                   </Stat>
