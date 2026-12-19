@@ -2,9 +2,9 @@
 
 Yenilikler ve düzeltmeler, en yeni sürümden başlayarak listelenir.
 
-## [0.8.8] Alpha — 2026-11-12
+## [0.9.0] Alpha — 2026-12-19
 
-Bu giriş 0.5.0'dan 0.8.8'e kadar gelen yenilikleri ve düzeltmeleri toplar: site denetimi, pano, bildirimler ve altı dilin yanında daha doğru veriler ve daha okunaklı ekranlar.
+Bu giriş 0.5.0'dan 0.9.0'a kadar gelen yenilikleri ve düzeltmeleri toplar: site denetimi, pano, bildirimler ve altı dilin yanında daha doğru veriler ve daha okunaklı ekranlar.
 
 ### ✨ Öne çıkanlar
 
@@ -22,6 +22,9 @@ Bu giriş 0.5.0'dan 0.8.8'e kadar gelen yenilikleri ve düzeltmeleri toplar: sit
 - **Hız bulguları:** Hız ölçümü açıksa sitenizi yavaşlatan sorunlar, tahmini kazançlarıyla listelenir.
 - **Önizlemeler:** Sayfanızın Google'da, paylaşımlarda ve telefonda nasıl görüneceğini önceden görürsünüz.
 - **Puan geçmişi:** Denetimler arasında nelerin düzeldiğini izler, yenilenen raporu indirirsiniz.
+- **Bağlantı metinleri:** Denetimin **Sayfalar** sekmesinde bir sayfanın iç bağlantı sayısına tıklayınca **Bağlantı metinleri** penceresi açılır. Metinler yeni denetimlerde sayfa başına en çok 100 iç bağlantı için kaydedilir; eski denetimlerde yoktur. Yapay zekâ asistanınız da bu metinleri okuyabilir.
+- **Denetim geçmişi:** Liste daha hızlı açılır ve karşılaştırma seçiminiz denetimle birlikte saklanır. Kullanılmayan eski veri alanları temizlendi; güncellemede gerekli düzenleme kendiliğinden yapılır, sizden bir şey beklenmez.
+- **Daha açık hata:** Denetim başlatılırken alan adı bulunamazsa hata daha anlaşılır yazılır.
 
 ### 📊 Pano ve raporlar
 
@@ -85,6 +88,9 @@ Bu giriş 0.5.0'dan 0.8.8'e kadar gelen yenilikleri ve düzeltmeleri toplar: sit
 - **Pano adımları:** Yapıldı olarak işaretlediğiniz adımlar ve süren denetim panoda da görünür; Yenile düğmesi Google'dan güncel veriyi alır.
 - **Listeler ve seçimler:** Fırsatlar listesinde kazancı bilinmeyen satırlar sıralamada hep sonda kalır ve dışa aktarım ekrandaki sırayı izler. Ülke listesinde fareyle seçim tek tıklamayla çalışır. Analytics'te dönüşümü düşük sayfalar kutusu saydığı bütün sayfaları listeler; Sıralama takibinde Değişim sütunu sayfadan sayfaya kaybolmaz.
 - **Windows güncellemesi:** Yarım kalan sessiz güncellemeden sonra uygulama yeniden açılır; doğrulanamayan güncelleme tekrar tekrar indirilmez. Bildirimler kapalıyken duyurular sorgulanmaz ve tanılama raporu dosya adlarınızı içermez.
+- **Onay pencereleri:** Kaydedilmemiş değişikliklerle sayfadan ayrılırken ve 500 sayfadan büyük taramayı başlatırken onay, tarayıcı kutusu yerine uygulama içi pencereyle sorulur.
+- **Dizin kapsamı:** Dizin kapsamı sayıları ve URL Denetimi kotası doğru hesaplanır.
+- **PageSpeed kotası:** PageSpeed anahtarını kaydedince kota kartı yenilenir.
 
 ### 🔒 Güvenlik
 

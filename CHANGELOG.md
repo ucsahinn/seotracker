@@ -6,7 +6,7 @@ Her sürümde eklenen yenilikler ve düzeltmeler, en yeni sürümden başlayarak
 
 - **Alpha:** 1.0 gelene kadar tüm sürümler 0.x Alpha'dır.
 - **Numara:** 0.MINOR.PATCH biçimindedir. Kullanıcının fark ettiği yeni bir özellik ikinci numarayı artırır (0.7.1 → 0.8.0); yalnızca düzeltme içeren sürüm üçüncü numarayı artırır (0.8.1 → 0.8.2).
-- **Az giriş:** Bu dosyada yalnızca kullanıcıların fark edeceği dönüm noktaları için yeni giriş açılır. Şu an üç giriş var: 0.2.1, 0.4.3 ve 0.8.8.
+- **Az giriş:** Bu dosyada yalnızca kullanıcıların fark edeceği dönüm noktaları için yeni giriş açılır. Şu an üç giriş var: 0.2.1, 0.4.3 ve 0.9.0.
 - **Küçük düzeltmeler:** Küçük düzeltme sürümü yeni giriş açmaz. Düzeltme mevcut girişe eklenir ve giriş en yeni sürümün numarasını ve tarihini alır (0.8.1 girişine 0.8.2 düzeltmesi eklenince giriş 0.8.2 olur).
 - **Etiket:** GitHub etiketi `v` ve sürüm numarasından oluşur (`v0.8.0`).
 - **Yayınlanmamış:** Henüz yayımlanmayan değişiklikler `## [Yayınlanmamış]` başlığında toplanır. Yayın gününde bu başlık sürüm numarası ve tarihle değiştirilir; uygulamadaki sürüm notları bu bölümü göstermez.
@@ -24,40 +24,26 @@ Her sürümde eklenen yenilikler ve düzeltmeler, en yeni sürümden başlayarak
 | v2.2.1      | 0.2.1                                  |
 | v2.3.0      | 0.4.3 (0.3.0 bu girişte birleştirildi) |
 | v2.4.3      | 0.4.3                                  |
-| v0.5.0      | 0.8.8 (0.5.0 bu girişte birleştirildi) |
-| v0.6.0      | 0.8.8 (0.6.0 bu girişte birleştirildi) |
-| v0.7.0      | 0.8.8 (0.7.0 bu girişte birleştirildi) |
-| v0.7.1      | 0.8.8 (0.7.1 bu girişte birleştirildi) |
-| v0.8.0      | 0.8.8 (0.8.0 bu girişte birleştirildi) |
-| v0.8.1      | 0.8.8 (0.8.1 bu girişte birleştirildi) |
-| v0.8.2      | 0.8.8 (0.8.2 bu girişte birleştirildi) |
-| v0.8.3      | 0.8.8 (0.8.3 bu girişte birleştirildi) |
-| v0.8.4      | 0.8.8 (0.8.4 bu girişte birleştirildi) |
-| v0.8.5      | 0.8.8 (0.8.5 bu girişte birleştirildi) |
-| v0.8.6      | 0.8.8 (0.8.6 bu girişte birleştirildi) |
-| v0.8.7      | 0.8.8 (0.8.7 bu girişte birleştirildi) |
-| v0.8.8      | 0.8.8                                  |
+| v0.5.0      | 0.9.0 (0.5.0 bu girişte birleştirildi) |
+| v0.6.0      | 0.9.0 (0.6.0 bu girişte birleştirildi) |
+| v0.7.0      | 0.9.0 (0.7.0 bu girişte birleştirildi) |
+| v0.7.1      | 0.9.0 (0.7.1 bu girişte birleştirildi) |
+| v0.8.0      | 0.9.0 (0.8.0 bu girişte birleştirildi) |
+| v0.8.1      | 0.9.0 (0.8.1 bu girişte birleştirildi) |
+| v0.8.2      | 0.9.0 (0.8.2 bu girişte birleştirildi) |
+| v0.8.3      | 0.9.0 (0.8.3 bu girişte birleştirildi) |
+| v0.8.4      | 0.9.0 (0.8.4 bu girişte birleştirildi) |
+| v0.8.5      | 0.9.0 (0.8.5 bu girişte birleştirildi) |
+| v0.8.6      | 0.9.0 (0.8.6 bu girişte birleştirildi) |
+| v0.8.7      | 0.9.0 (0.8.7 bu girişte birleştirildi) |
+| v0.8.8      | 0.9.0 (0.8.8 bu girişte birleştirildi) |
+| v0.9.0      | 0.9.0                                  |
 
 **v2.4.3 veya daha eski bir Windows kurulumunuz varsa:** Eski güncelleyici 0.x numarasını daha küçük sayıp yeni sürüm olarak görmez, bu yüzden kendiliğinden güncellenmez. En son sürümün kurulum dosyasını GitHub sürüm sayfasından bir kez elle çalıştırın. Verileriniz ve Google bağlantılarınız korunur. Sonraki güncellemeler her zamanki gibi gelir.
 
-## [Yayınlanmamış]
+## [0.9.0] Alpha — 2026-12-19
 
-### 🔎 Site denetimi
-
-- **Bağlantı metinleri:** Denetimin **Sayfalar** sekmesinde bir sayfanın iç bağlantı sayısına tıklayınca **Bağlantı metinleri** penceresi açılır. Metinler yeni denetimlerde sayfa başına en çok 100 iç bağlantı için kaydedilir; eski denetimlerde yoktur.
-- **Ajan aracı:** MCP `get_audit_pages` aracına isteğe bağlı `includeAnchors` girdisi eklendi; her sayfanın iç bağlantılarını metinleriyle döndürür.
-- **Denetim geçmişi:** Liste daha hızlı açılır ve karşılaştırma kararı denetimle birlikte saklanır (göç 0077). Kullanılmayan ücretli kelime verisi sütunları kaldırıldı (göç 0076). Göçler güncellemede kendiliğinden çalışır, elle bir şey yapmanız gerekmez.
-- **Daha açık hata:** Denetim başlatılırken alan adı bulunamazsa DNS hatası daha anlaşılır yazılır.
-
-### 🛠️ Düzeltmeler
-
-- Kaydedilmemiş değişikliklerle sayfadan ayrılma ve 500 sayfadan büyük tarama onayları tarayıcı kutusu yerine uygulama içi pencereyle sorulur.
-- Dizin kapsamı sayıları ve URL Denetimi kotası doğru hesaplanır.
-- PageSpeed anahtarı kaydedilince kota kartı yenilenir.
-
-## [0.8.8] Alpha — 2026-11-12
-
-Bu giriş 0.5.0'dan 0.8.8'e kadar gelen yenilikleri ve düzeltmeleri toplar: site denetimi, pano, bildirimler ve altı dilin yanında daha doğru veriler ve daha okunaklı ekranlar.
+Bu giriş 0.5.0'dan 0.9.0'a kadar gelen yenilikleri ve düzeltmeleri toplar: site denetimi, pano, bildirimler ve altı dilin yanında daha doğru veriler ve daha okunaklı ekranlar.
 
 ### ✨ Öne çıkanlar
 
@@ -75,6 +61,9 @@ Bu giriş 0.5.0'dan 0.8.8'e kadar gelen yenilikleri ve düzeltmeleri toplar: sit
 - **Hız bulguları:** Hız ölçümü açıksa sitenizi yavaşlatan sorunlar, tahmini kazançlarıyla listelenir.
 - **Önizlemeler:** Sayfanızın Google'da, paylaşımlarda ve telefonda nasıl görüneceğini önceden görürsünüz.
 - **Puan geçmişi:** Denetimler arasında nelerin düzeldiğini izler, yenilenen raporu indirirsiniz.
+- **Bağlantı metinleri:** Denetimin **Sayfalar** sekmesinde bir sayfanın iç bağlantı sayısına tıklayınca **Bağlantı metinleri** penceresi açılır. Metinler yeni denetimlerde sayfa başına en çok 100 iç bağlantı için kaydedilir; eski denetimlerde yoktur. Yapay zekâ asistanınız da bu metinleri okuyabilir.
+- **Denetim geçmişi:** Liste daha hızlı açılır ve karşılaştırma seçiminiz denetimle birlikte saklanır. Kullanılmayan eski veri alanları temizlendi; güncellemede gerekli düzenleme kendiliğinden yapılır, sizden bir şey beklenmez.
+- **Daha açık hata:** Denetim başlatılırken alan adı bulunamazsa hata daha anlaşılır yazılır.
 
 ### 📊 Pano ve raporlar
 
@@ -138,6 +127,9 @@ Bu giriş 0.5.0'dan 0.8.8'e kadar gelen yenilikleri ve düzeltmeleri toplar: sit
 - **Pano adımları:** Yapıldı olarak işaretlediğiniz adımlar ve süren denetim panoda da görünür; Yenile düğmesi Google'dan güncel veriyi alır.
 - **Listeler ve seçimler:** Fırsatlar listesinde kazancı bilinmeyen satırlar sıralamada hep sonda kalır ve dışa aktarım ekrandaki sırayı izler. Ülke listesinde fareyle seçim tek tıklamayla çalışır. Analytics'te dönüşümü düşük sayfalar kutusu saydığı bütün sayfaları listeler; Sıralama takibinde Değişim sütunu sayfadan sayfaya kaybolmaz.
 - **Windows güncellemesi:** Yarım kalan sessiz güncellemeden sonra uygulama yeniden açılır; doğrulanamayan güncelleme tekrar tekrar indirilmez. Bildirimler kapalıyken duyurular sorgulanmaz ve tanılama raporu dosya adlarınızı içermez.
+- **Onay pencereleri:** Kaydedilmemiş değişikliklerle sayfadan ayrılırken ve 500 sayfadan büyük taramayı başlatırken onay, tarayıcı kutusu yerine uygulama içi pencereyle sorulur.
+- **Dizin kapsamı:** Dizin kapsamı sayıları ve URL Denetimi kotası doğru hesaplanır.
+- **PageSpeed kotası:** PageSpeed anahtarını kaydedince kota kartı yenilenir.
 
 ### 🔒 Güvenlik
 

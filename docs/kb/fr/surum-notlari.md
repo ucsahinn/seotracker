@@ -1,16 +1,16 @@
 ---
 title: Notes de version
-description: seowatcher 0.8.8 Alpha (12 novembre 2026) : nouvel audit de site à 202 règles, six langues, notifications et données Google plus exactes.
-updated: 2026-11-12
+description: seowatcher 0.9.0 Alpha (19 décembre 2026) : nouvel audit de site à 202 règles, six langues, notifications et données Google plus exactes.
+updated: 2026-12-19
 ---
 
-La dernière version est la **0.8.8 Alpha**, du 12 novembre 2026. Vos données sont conservées lors de la mise à jour.
+La dernière version est la **0.9.0 Alpha**, du 19 décembre 2026. Vos données sont conservées lors de la mise à jour.
 
 Pour passer de 2.x à 0.x.x Alpha, lancez le nouvel installateur manuellement ; l’ancien outil ne reconnaît pas le numéro inférieur comme plus récent.
 
-## 0.8.8 Alpha — 2026-11-12
+## 0.9.0 Alpha — 2026-12-19
 
-Cette entrée réunit les nouveautés et corrections de la 0.5.0 à la 0.8.8 : audit du site, tableau de bord, notifications et six langues, avec des données plus justes et des écrans plus lisibles.
+Cette entrée réunit les nouveautés et corrections de la 0.5.0 à la 0.9.0 : audit du site, tableau de bord, notifications et six langues, avec des données plus justes et des écrans plus lisibles.
 
 ### ✨ Points forts
 
@@ -28,6 +28,9 @@ Cette entrée réunit les nouveautés et corrections de la 0.5.0 à la 0.8.8 :
 - **Résultats de vitesse :** Quand la mesure de vitesse est activée, les problèmes qui ralentissent votre site sont listés avec le gain estimé.
 - **Aperçus :** Vous voyez à l’avance l’aspect d’une page sur Google, dans les partages et sur un téléphone.
 - **Historique du score :** Suivez ce qui s’est amélioré d’un audit à l’autre et téléchargez le rapport renouvelé.
+- **Textes de lien :** Dans l’onglet **Pages** d’un audit, un clic sur le nombre de liens internes d’une page ouvre la fenêtre **Textes de lien**. Les nouveaux audits enregistrent les textes de 100 liens internes au plus par page ; les anciens audits n’en ont pas. Votre assistant IA peut aussi lire ces textes.
+- **Historique des audits :** La liste s’ouvre plus vite et votre choix de comparaison est enregistré avec l’audit. Les anciens champs de données inutilisés ont été supprimés ; la mise à jour s’en charge seule, sans rien vous demander.
+- **Erreur plus claire :** Si le domaine est introuvable au lancement d’un audit, l’erreur est plus facile à comprendre.
 
 ### 📊 Tableau de bord et rapports
 
@@ -91,6 +94,9 @@ Cette entrée réunit les nouveautés et corrections de la 0.5.0 à la 0.8.8 :
 - **Étapes du tableau de bord :** Les étapes marquées comme faites et un audit en cours apparaissent aussi sur le tableau de bord ; le bouton Actualiser récupère les données à jour de Google.
 - **Listes et sélections :** Dans Opportunités, les lignes dont le gain est inconnu restent toujours en fin de tri et l'export suit l'ordre affiché à l'écran. Un seul clic suffit pour choisir un pays à la souris. Dans Analytics, la tuile des pages à faible conversion liste toutes les pages qu'elle compte ; dans le suivi des positions, la colonne Évolution ne disparaît plus d'une page à l'autre.
 - **Mise à jour Windows :** Après une mise à jour silencieuse inachevée, l'application se rouvre ; une mise à jour dont la vérification échoue n'est pas téléchargée encore et encore. Les annonces ne sont pas consultées quand les notifications sont désactivées, et le rapport de diagnostic ne contient pas vos noms de fichiers.
+- **Fenêtres de confirmation :** Quitter une page avec des modifications non enregistrées et lancer l’exploration de plus de 500 pages sont désormais confirmés dans une fenêtre de l’application plutôt que dans une boîte du navigateur.
+- **Couverture de l’index :** Les chiffres de couverture de l’index et le quota de l’inspection d’URL sont calculés correctement.
+- **Quota PageSpeed :** La carte du quota s’actualise quand vous enregistrez une clé PageSpeed.
 
 ### 🔒 Sécurité
 

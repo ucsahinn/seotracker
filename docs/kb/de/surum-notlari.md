@@ -1,16 +1,16 @@
 ---
 title: Versionshinweise
-description: seowatcher 0.8.8 Alpha (12. November 2026): neues Website-Audit mit 202 Regeln, sechs Sprachen, Benachrichtigungen und genauere Google-Daten.
-updated: 2026-11-12
+description: seowatcher 0.9.0 Alpha (19. Dezember 2026): neues Website-Audit mit 202 Regeln, sechs Sprachen, Benachrichtigungen und genauere Google-Daten.
+updated: 2026-12-19
 ---
 
-Die neueste Version ist **0.8.8 Alpha** vom 12. November 2026. Ihre Daten bleiben beim Aktualisieren erhalten.
+Die neueste Version ist **0.9.0 Alpha** vom 19. Dezember 2026. Ihre Daten bleiben beim Aktualisieren erhalten.
 
 Beim ersten Wechsel von 2.x auf 0.x.x Alpha starten Sie das neue Installationsprogramm von Hand: Der alte Updater erkennt die kleinere Versionsnummer nicht als neuere Version.
 
-## 0.8.8 Alpha — 2026-11-12
+## 0.9.0 Alpha — 2026-12-19
 
-Dieser Eintrag bündelt Neuerungen und Korrekturen von 0.5.0 bis 0.8.8: Website-Audit, Übersicht, Benachrichtigungen und sechs Sprachen sowie genauere Daten und besser lesbare Bildschirme.
+Dieser Eintrag bündelt Neuerungen und Korrekturen von 0.5.0 bis 0.9.0: Website-Audit, Übersicht, Benachrichtigungen und sechs Sprachen sowie genauere Daten und besser lesbare Bildschirme.
 
 ### ✨ Höhepunkte
 
@@ -28,6 +28,9 @@ Dieser Eintrag bündelt Neuerungen und Korrekturen von 0.5.0 bis 0.8.8: Website-
 - **Geschwindigkeit:** Ist die Geschwindigkeitsmessung aktiv, listet das Audit die größten Bremsen Ihrer Website mit der geschätzten Zeitersparnis auf.
 - **Vorschauen:** Sie sehen vorab, wie eine Seite bei Google, in geteilten Beiträgen und auf dem Handy aussieht.
 - **Score-Verlauf:** Verfolgen Sie, was sich zwischen den Audits verbessert hat, und laden Sie den neuen Bericht herunter.
+- **Linktexte:** Auf dem Tab **Seiten** eines Audits öffnet ein Klick auf die Zahl der internen Links einer Seite das Fenster **Linktexte**. Neue Audits speichern die Texte von bis zu 100 internen Links pro Seite; ältere Audits haben keine. Ihr KI-Assistent kann diese Texte ebenfalls lesen.
+- **Audit-Verlauf:** Die Liste öffnet schneller, und Ihre Vergleichsauswahl wird mit dem Audit gespeichert. Nicht mehr genutzte alte Datenfelder wurden entfernt; das Update erledigt das von selbst, Sie müssen nichts tun.
+- **Klarerer Fehler:** Wird beim Start eines Audits die Domain nicht gefunden, ist der Fehler leichter zu verstehen.
 
 ### 📊 Übersicht und Berichte
 
@@ -91,6 +94,9 @@ Dieser Eintrag bündelt Neuerungen und Korrekturen von 0.5.0 bis 0.8.8: Website-
 - **Schritte in der Übersicht:** Als erledigt markierte Schritte und ein laufendes Audit erscheinen auch in der Übersicht; die Schaltfläche „Aktualisieren“ holt aktuelle Daten von Google.
 - **Listen und Auswahl:** Unter Chancen stehen Zeilen mit unbekanntem Gewinn beim Sortieren immer am Ende, und der Export folgt der Reihenfolge auf dem Bildschirm. Ein Land lässt sich mit einem Mausklick auswählen. In Analytics listet die Kachel für Seiten mit niedriger Conversion alle gezählten Seiten auf; in der Ranking-Verfolgung verschwindet die Spalte „Änderung“ nicht mehr von Seite zu Seite.
 - **Windows-Update:** Nach einem nicht abgeschlossenen stillen Update öffnet sich die App wieder; ein Update, dessen Prüfung fehlschlägt, wird nicht immer wieder heruntergeladen. Bei ausgeschalteten Benachrichtigungen werden keine Ankündigungen abgerufen, und der Diagnosebericht enthält Ihre Dateinamen nicht.
+- **Bestätigungsfenster:** Das Verlassen einer Seite mit ungespeicherten Änderungen und der Start eines Crawls mit mehr als 500 Seiten werden jetzt in einem Fenster der App statt in einem Browserdialog bestätigt.
+- **Indexabdeckung:** Die Zahlen der Indexabdeckung und das Kontingent der URL-Prüfung werden richtig berechnet.
+- **PageSpeed-Kontingent:** Die Kontingentkarte aktualisiert sich, wenn Sie einen PageSpeed-Schlüssel speichern.
 
 ### 🔒 Sicherheit
 

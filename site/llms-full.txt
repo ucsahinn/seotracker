@@ -3,8 +3,8 @@
 > Kurulumdan ilk rapora kadar her adım ve her ekran anlatılır. Uygulamanın adı bu sitede seowatcher, GitHub'da seotracker'dır. İkisi aynı uygulamadır.
 > A short, plain walkthrough of every step and every screen, from installation to the first report. The app is called seowatcher here and seotracker on GitHub; they are the same thing.
 
-Hızlı bilgiler: sürüm 0.8.8 Alpha, 202 denetim kuralı, yapay zekâ asistanları için 35 MCP aracı ve 6 hazır görev, fiyat 0, lisans MIT. Arama hacmi tahmini, backlink sayımı ve rakip sıralaması yoktur. Kurulum dosyası 86 MB, kurulu hali 313 MB; Visual C++ çalışma zamanı pakete dahildir.
-Quick facts: version 0.8.8 Alpha, 202 audit rules, 35 MCP tools and 6 ready-made tasks for AI assistants, price 0, MIT license. No search-volume estimates, backlink counts or competitor rankings. Installer 86 MB, installed 313 MB; the Visual C++ runtime is bundled.
+Hızlı bilgiler: sürüm 0.9.0 Alpha, 202 denetim kuralı, yapay zekâ asistanları için 35 MCP aracı ve 6 hazır görev, fiyat 0, lisans MIT. Arama hacmi tahmini, backlink sayımı ve rakip sıralaması yoktur. Kurulum dosyası 86 MB, kurulu hali 313 MB; Visual C++ çalışma zamanı pakete dahildir.
+Quick facts: version 0.9.0 Alpha, 202 audit rules, 35 MCP tools and 6 ready-made tasks for AI assistants, price 0, MIT license. No search-volume estimates, backlink counts or competitor rankings. Installer 86 MB, installed 313 MB; the Visual C++ runtime is bundled.
 
 # seowatcher nedir?
 
@@ -27,7 +27,7 @@ Uygulama bulutta değil, kendi bilgisayarınızda çalışır. Windows 10 ve 11'
 | Arayüz dili           | Türkçe, İngilizce, Almanca, Fransızca, İtalyanca, Portekizce                                     |
 | Kullanıcı             | Tek kullanıcı, yalnızca kendi bilgisayarınızdan açılır                                           |
 | Veri nerede           | Windows'ta `%LOCALAPPDATA%\seowatcher`, Docker'da `seotracker_data` birimi                       |
-| Sürüm                 | 0.8.8 Alpha, 12 Kasım 2026                                                                       |
+| Sürüm                 | 0.9.0 Alpha, 19 Aralık 2026                                                                      |
 | Boyut                 | Kurulum dosyası 86 MB, kurulu hali 313 MB                                                        |
 | Temel aldığı proje    | open-seo (every-app)                                                                             |
 
@@ -2247,15 +2247,15 @@ Görev çubuğu simgesinde çıkan uyarılar ve ne yapacağınız:
 
 URL: https://seowatcher.io/kilavuz/surum-notlari/
 
-> seowatcher 0.8.8 Alpha (12 Kasım 2026): 202 kurallı yeni site denetimi, altı dilli arayüz, bildirimler ve daha doğru Google verisi.
+> seowatcher 0.9.0 Alpha (19 Aralık 2026): 202 kurallı yeni site denetimi, altı dilli arayüz, bildirimler ve daha doğru Google verisi.
 
-Son sürüm **0.8.8 Alpha**, 12 Kasım 2026. Güncellerken veriniz korunur.
+Son sürüm **0.9.0 Alpha**, 19 Aralık 2026. Güncellerken veriniz korunur.
 
 2.x serisinden 0.x.x Alpha serisine ilk geçiş için yeni kurulum dosyasını elle çalıştırın; eski otomatik güncelleyici küçük numarayı yeni sürüm olarak tanımaz.
 
-## 0.8.8 Alpha — 2026-11-12
+## 0.9.0 Alpha — 2026-12-19
 
-Bu giriş 0.5.0'dan 0.8.8'e kadarki yenilikleri ve düzeltmeleri toplar: yeni site denetimi, Panel, bildirimler, altı dil, daha doğru veriler ve daha okunaklı ekranlar.
+Bu giriş 0.5.0'dan 0.9.0'a kadarki yenilikleri ve düzeltmeleri toplar: yeni site denetimi, Panel, bildirimler, altı dil, daha doğru veriler ve daha okunaklı ekranlar.
 
 ### ✨ Öne çıkanlar
 
@@ -2273,6 +2273,9 @@ Bu giriş 0.5.0'dan 0.8.8'e kadarki yenilikleri ve düzeltmeleri toplar: yeni si
 - **Hız bulguları:** Hız ölçümü açıksa sitenizi yavaşlatan sorunlar, tahmini kazançlarıyla listelenir.
 - **Önizlemeler:** Sayfanızın Google'da, paylaşımlarda ve telefonda nasıl görüneceğini önceden görürsünüz.
 - **Puan geçmişi:** Denetimler arasında neyin düzeldiğini izler, yenilenen raporu indirirsiniz.
+- **Bağlantı metinleri:** Denetimin **Sayfalar** sekmesinde bir sayfanın iç bağlantı sayısına tıklayınca **Bağlantı metinleri** penceresi açılır. Metinler yeni denetimlerde sayfa başına en çok 100 iç bağlantı için kaydedilir; eski denetimlerde yoktur. Yapay zekâ asistanınız da bu metinleri okuyabilir.
+- **Denetim geçmişi:** Liste daha hızlı açılır ve karşılaştırma seçiminiz denetimle birlikte saklanır. Kullanılmayan eski veri alanları temizlendi; güncellemede gerekli düzenleme kendiliğinden yapılır, sizden bir şey beklenmez.
+- **Daha açık hata:** Denetim başlatılırken alan adı bulunamazsa hata daha anlaşılır yazılır.
 
 ### 📊 Panel ve raporlar
 
@@ -2336,6 +2339,9 @@ Bu giriş 0.5.0'dan 0.8.8'e kadarki yenilikleri ve düzeltmeleri toplar: yeni si
 - **Pano adımları:** Yapıldı olarak işaretlediğiniz adımlar ve süren denetim panoda da görünür; Yenile düğmesi Google'dan güncel veriyi alır.
 - **Listeler ve seçimler:** Fırsatlar listesinde kazancı bilinmeyen satırlar sıralamada hep sonda kalır ve dışa aktarım ekrandaki sırayı izler. Ülke listesinde fareyle seçim tek tıklamayla çalışır. Analytics'te dönüşümü düşük sayfalar kutusu saydığı bütün sayfaları listeler; Sıralama takibinde Değişim sütunu sayfadan sayfaya kaybolmaz.
 - **Windows güncellemesi:** Yarım kalan sessiz güncellemeden sonra uygulama yeniden açılır; doğrulanamayan güncelleme tekrar tekrar indirilmez. Bildirimler kapalıyken duyurular sorgulanmaz ve tanılama raporu dosya adlarınızı içermez.
+- **Onay pencereleri:** Kaydedilmemiş değişikliklerle sayfadan ayrılırken ve 500 sayfadan büyük taramayı başlatırken onay, tarayıcı kutusu yerine uygulama içi pencereyle sorulur.
+- **Dizin kapsamı:** Dizin kapsamı sayıları ve URL Denetimi kotası doğru hesaplanır.
+- **PageSpeed kotası:** PageSpeed anahtarını kaydedince kota kartı yenilenir.
 
 ### 🔒 Güvenlik
 
@@ -2454,7 +2460,7 @@ The app runs on your own computer, not in the cloud. On Windows 10 and 11 it ins
 | Interface languages  | Turkish, English, German, French, Italian, Portuguese                                     |
 | Users                | Single user, opened only from your own computer                                           |
 | Where the data lives | `%LOCALAPPDATA%\seowatcher` on Windows, the `seotracker_data` volume in Docker            |
-| Version              | 0.8.8 Alpha, November 12, 2026                                                            |
+| Version              | 0.9.0 Alpha, December 19, 2026                                                            |
 | Size                 | Installer 86 MB, installed 313 MB                                                         |
 | Based on             | open-seo (every-app)                                                                      |
 
@@ -4464,15 +4470,15 @@ These messages appear on the Windows icon or in a dialog. The Windows launcher i
 
 URL: https://seowatcher.io/en/docs/release-notes/
 
-> seowatcher 0.8.8 Alpha (November 12, 2026): a new site audit with 202 rules, six interface languages, notifications and more accurate Google data.
+> seowatcher 0.9.0 Alpha (December 19, 2026): a new site audit with 202 rules, six interface languages, notifications and more accurate Google data.
 
-The latest release is **0.8.8 Alpha**, November 12, 2026. Your data is kept when you update.
+The latest release is **0.9.0 Alpha**, December 19, 2026. Your data is kept when you update.
 
 For the first move from 2.x to 0.x.x Alpha, run the new installer manually; the old updater does not recognize the lower number as newer.
 
-## 0.8.8 Alpha — 2026-11-12
+## 0.9.0 Alpha — 2026-12-19
 
-This entry brings together features and fixes from 0.5.0 to 0.8.8: site audits, the dashboard, notifications and six languages, with more accurate data and clearer screens.
+This entry brings together features and fixes from 0.5.0 to 0.9.0: site audits, the dashboard, notifications and six languages, with more accurate data and clearer screens.
 
 ### ✨ Highlights
 
@@ -4490,6 +4496,9 @@ This entry brings together features and fixes from 0.5.0 to 0.8.8: site audits, 
 - **Speed findings:** With speed measurement on, the issues slowing your site down are listed with their estimated savings.
 - **Previews:** See in advance how a page will look on Google, in shared posts and on a phone.
 - **Score history:** See what improved between audits and download the updated report.
+- **Link texts:** On the **Pages** tab of an audit, click a page's internal link count to open the **Link texts** window. New audits save the texts of up to 100 internal links per page; older audits have none. Your AI assistant can read these texts too.
+- **Audit history:** The list opens faster, and your comparison choice is saved with the audit. Unused old data fields were cleaned up; the update does this by itself and asks nothing of you.
+- **Clearer error:** If the domain cannot be found when an audit starts, the error is easier to understand.
 
 ### 📊 Dashboard and reports
 
@@ -4553,6 +4562,9 @@ This entry brings together features and fixes from 0.5.0 to 0.8.8: site audits, 
 - **Dashboard steps:** Steps you marked as done and a running audit also show on the dashboard; the Refresh button gets current data from Google.
 - **Lists and pickers:** In Opportunities, rows with an unknown gain always sort last and the export follows the order on screen. Picking a country with the mouse takes one click. In Analytics, the low-conversion pages tile lists every page it counts; in Rank tracking, the Change column no longer disappears from one page to the next.
 - **Windows update:** After a silent update that did not finish, the app opens again; an update that fails verification is not downloaded over and over. Announcements are not checked while notifications are off, and the diagnostics report does not contain your file names.
+- **Confirmation windows:** Leaving a page with unsaved changes and starting a crawl of more than 500 pages are now confirmed in an in-app window instead of a browser box.
+- **Index coverage:** Index coverage counts and the URL Inspection quota are calculated correctly.
+- **PageSpeed quota:** The quota card refreshes when you save a PageSpeed key.
 
 ### 🔒 Security
 

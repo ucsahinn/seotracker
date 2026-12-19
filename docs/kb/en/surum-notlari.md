@@ -1,16 +1,16 @@
 ---
 title: Release notes
-description: seowatcher 0.8.8 Alpha (November 12, 2026): a new site audit with 202 rules, six interface languages, notifications and more accurate Google data.
-updated: 2026-11-12
+description: seowatcher 0.9.0 Alpha (December 19, 2026): a new site audit with 202 rules, six interface languages, notifications and more accurate Google data.
+updated: 2026-12-19
 ---
 
-The latest release is **0.8.8 Alpha**, November 12, 2026. Your data is kept when you update.
+The latest release is **0.9.0 Alpha**, December 19, 2026. Your data is kept when you update.
 
 For the first move from 2.x to 0.x.x Alpha, run the new installer manually; the old updater does not recognize the lower number as newer.
 
-## 0.8.8 Alpha — 2026-11-12
+## 0.9.0 Alpha — 2026-12-19
 
-This entry brings together features and fixes from 0.5.0 to 0.8.8: site audits, the dashboard, notifications and six languages, with more accurate data and clearer screens.
+This entry brings together features and fixes from 0.5.0 to 0.9.0: site audits, the dashboard, notifications and six languages, with more accurate data and clearer screens.
 
 ### ✨ Highlights
 
@@ -28,6 +28,9 @@ This entry brings together features and fixes from 0.5.0 to 0.8.8: site audits, 
 - **Speed findings:** With speed measurement on, the issues slowing your site down are listed with their estimated savings.
 - **Previews:** See in advance how a page will look on Google, in shared posts and on a phone.
 - **Score history:** See what improved between audits and download the updated report.
+- **Link texts:** On the **Pages** tab of an audit, click a page's internal link count to open the **Link texts** window. New audits save the texts of up to 100 internal links per page; older audits have none. Your AI assistant can read these texts too.
+- **Audit history:** The list opens faster, and your comparison choice is saved with the audit. Unused old data fields were cleaned up; the update does this by itself and asks nothing of you.
+- **Clearer error:** If the domain cannot be found when an audit starts, the error is easier to understand.
 
 ### 📊 Dashboard and reports
 
@@ -91,6 +94,9 @@ This entry brings together features and fixes from 0.5.0 to 0.8.8: site audits, 
 - **Dashboard steps:** Steps you marked as done and a running audit also show on the dashboard; the Refresh button gets current data from Google.
 - **Lists and pickers:** In Opportunities, rows with an unknown gain always sort last and the export follows the order on screen. Picking a country with the mouse takes one click. In Analytics, the low-conversion pages tile lists every page it counts; in Rank tracking, the Change column no longer disappears from one page to the next.
 - **Windows update:** After a silent update that did not finish, the app opens again; an update that fails verification is not downloaded over and over. Announcements are not checked while notifications are off, and the diagnostics report does not contain your file names.
+- **Confirmation windows:** Leaving a page with unsaved changes and starting a crawl of more than 500 pages are now confirmed in an in-app window instead of a browser box.
+- **Index coverage:** Index coverage counts and the URL Inspection quota are calculated correctly.
+- **PageSpeed quota:** The quota card refreshes when you save a PageSpeed key.
 
 ### 🔒 Security
 

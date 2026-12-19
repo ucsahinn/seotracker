@@ -2,9 +2,9 @@
 
 Novità e correzioni, dalla versione più recente.
 
-## [0.8.8] Alpha — 2026-11-12
+## [0.9.0] Alpha — 2026-12-19
 
-Questa voce riunisce novità e correzioni dalla 0.5.0 alla 0.8.8: verifica del sito, dashboard, notifiche e sei lingue, con dati più precisi e schermate più leggibili.
+Questa voce riunisce novità e correzioni dalla 0.5.0 alla 0.9.0: verifica del sito, dashboard, notifiche e sei lingue, con dati più precisi e schermate più leggibili.
 
 ### ✨ In evidenza
 
@@ -22,6 +22,9 @@ Questa voce riunisce novità e correzioni dalla 0.5.0 alla 0.8.8: verifica del s
 - **Risultati di velocità:** Con la misurazione della velocità attiva, i problemi che rallentano il sito sono elencati con il guadagno stimato.
 - **Anteprime:** Vedi in anticipo come apparirà una pagina su Google, nelle condivisioni e su un telefono.
 - **Storico del punteggio:** Segui ciò che è migliorato tra una verifica e l'altra e scarica il report rinnovato.
+- **Testi dei link:** Nella scheda **Pagine** di una verifica, un clic sul numero di link interni di una pagina apre la finestra **Testi dei link**. Le nuove verifiche salvano i testi di al massimo 100 link interni per pagina; quelle vecchie non li hanno. Anche il tuo assistente IA può leggere questi testi.
+- **Cronologia delle verifiche:** L'elenco si apre più in fretta e la scelta del confronto viene salvata con la verifica. I vecchi campi di dati inutilizzati sono stati rimossi; l'aggiornamento lo fa da solo e non ti chiede nulla.
+- **Errore più chiaro:** Se il dominio non viene trovato all'avvio di una verifica, l'errore è più facile da capire.
 
 ### 📊 Dashboard e report
 
@@ -85,6 +88,9 @@ Questa voce riunisce novità e correzioni dalla 0.5.0 alla 0.8.8: verifica del s
 - **Passaggi nella dashboard:** I passaggi segnati come fatti e una verifica in corso compaiono anche nella dashboard; il pulsante Aggiorna recupera i dati aggiornati da Google.
 - **Elenchi e selezioni:** In Opportunità le righe con guadagno sconosciuto restano sempre in fondo all'ordinamento e l'esportazione segue l'ordine sullo schermo. Per scegliere un paese con il mouse basta un clic. In Analytics il riquadro delle pagine a bassa conversione elenca tutte le pagine che conta; nel monitoraggio delle posizioni la colonna Variazione non scompare più da una pagina all'altra.
 - **Aggiornamento Windows:** Dopo un aggiornamento silenzioso non completato l'app si riapre; un aggiornamento che non supera la verifica non viene scaricato più volte. Con le notifiche disattivate gli annunci non vengono controllati e il rapporto diagnostico non contiene i nomi dei vostri file.
+- **Finestre di conferma:** Uscire da una pagina con modifiche non salvate e avviare la scansione di più di 500 pagine ora si conferma in una finestra dell'app invece che in una finestra del browser.
+- **Copertura dell'indice:** I numeri della copertura dell'indice e la quota dell'ispezione URL vengono calcolati correttamente.
+- **Quota PageSpeed:** La scheda della quota si aggiorna quando salvi una chiave PageSpeed.
 
 ### 🔒 Sicurezza
 

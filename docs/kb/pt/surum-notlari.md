@@ -1,16 +1,16 @@
 ---
 title: Notas da versão
-description: seowatcher 0.8.8 Alpha (12 de novembro de 2026): nova auditoria do site com 202 regras, seis idiomas, notificações e dados do Google mais precisos.
-updated: 2026-11-12
+description: seowatcher 0.9.0 Alpha (19 de dezembro de 2026): nova auditoria do site com 202 regras, seis idiomas, notificações e dados do Google mais precisos.
+updated: 2026-12-19
 ---
 
-A versão mais recente é a **0.8.8 Alpha**, de 12 de novembro de 2026. Os dados são mantidos na atualização.
+A versão mais recente é a **0.9.0 Alpha**, de 19 de dezembro de 2026. Os dados são mantidos na atualização.
 
 Para passar de 2.x para 0.x.x Alpha, execute o novo instalador manualmente; o atualizador antigo não reconhece o número menor como mais recente.
 
-## 0.8.8 Alpha — 2026-11-12
+## 0.9.0 Alpha — 2026-12-19
 
-Esta entrada reúne novidades e correções da 0.5.0 à 0.8.8: auditoria do site, painel, notificações e seis idiomas, com dados mais precisos e telas mais legíveis.
+Esta entrada reúne novidades e correções da 0.5.0 à 0.9.0: auditoria do site, painel, notificações e seis idiomas, com dados mais precisos e telas mais legíveis.
 
 ### ✨ Destaques
 
@@ -28,6 +28,9 @@ Esta entrada reúne novidades e correções da 0.5.0 à 0.8.8: auditoria do site
 - **Resultados de velocidade:** Com a medição de velocidade ligada, os problemas que deixam o site lento são listados com o ganho estimado.
 - **Pré-visualizações:** Veja antes como uma página vai aparecer no Google, em compartilhamentos e no celular.
 - **Histórico da pontuação:** Acompanhe o que melhorou entre as auditorias e baixe o relatório renovado.
+- **Textos de link:** Na aba **Páginas** de uma auditoria, clicar no número de links internos de uma página abre a janela **Textos de link**. As novas auditorias salvam os textos de até 100 links internos por página; as antigas não os têm. Seu assistente de IA também pode ler esses textos.
+- **Histórico de auditorias:** A lista abre mais rápido e a sua escolha de comparação é salva com a auditoria. Campos de dados antigos que não eram usados foram removidos; a atualização faz isso sozinha e não pede nada a você.
+- **Erro mais claro:** Se o domínio não for encontrado ao iniciar uma auditoria, o erro é mais fácil de entender.
 
 ### 📊 Painel e relatórios
 
@@ -91,6 +94,9 @@ Esta entrada reúne novidades e correções da 0.5.0 à 0.8.8: auditoria do site
 - **Etapas do painel:** As etapas marcadas como concluídas e uma auditoria em andamento também aparecem no painel; o botão Atualizar busca os dados atuais do Google.
 - **Listas e seleções:** Em Oportunidades, as linhas com ganho desconhecido ficam sempre no fim da ordenação e a exportação segue a ordem da tela. Escolher um país com o mouse leva um clique. No Analytics, o bloco de páginas com baixa conversão lista todas as páginas que conta; no acompanhamento de posições, a coluna Variação não desaparece mais de uma página para outra.
 - **Atualização do Windows:** Depois de uma atualização silenciosa que não terminou, o aplicativo abre de novo; uma atualização que falha na verificação não é baixada repetidamente. Com as notificações desativadas os avisos não são consultados, e o relatório de diagnóstico não contém os nomes dos seus arquivos.
+- **Janelas de confirmação:** Sair de uma página com alterações não salvas e iniciar um rastreamento de mais de 500 páginas agora são confirmados em uma janela do app, e não em uma caixa do navegador.
+- **Cobertura do índice:** Os números da cobertura do índice e a cota da Inspeção de URL são calculados corretamente.
+- **Cota do PageSpeed:** O cartão da cota é atualizado quando você salva uma chave do PageSpeed.
 
 ### 🔒 Segurança
 

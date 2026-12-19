@@ -15,7 +15,7 @@ sürümü yayımlamak) hesap ve onay gerektirir; bu dosya onları kendiliğinden
   PATCH olamaz.
 - **Az giriş.** CHANGELOG'da yalnızca kullanıcıların fark edeceği dönüm
   noktaları için yeni giriş açılır. Şu an üç giriş var: 0.2.1 (ilk yayın),
-  0.4.3 (Windows kurulumu ve site) ve 0.8.8 (0.5.0'dan bu yana her şey).
+  0.4.3 (Windows kurulumu ve site) ve 0.9.0 (0.5.0'dan bu yana her şey).
   Her giriş, grubundaki en yüksek yayımlanmış sürümün numarasını ve tarihini
   taşır; böylece her giriş gerçek bir etikete karşılık gelir.
 - **Yama nereye gider.** Küçük düzeltme sürümü yeni giriş açmaz. Düzeltmeyi
@@ -31,7 +31,7 @@ sürümü yayımlamak) hesap ve onay gerektirir; bu dosya onları kendiliğinden
   ister.
 - **Store paketi sürümü.** Store, ilk hanesi 0 olan paket sürümünü kabul etmez.
   `packaging/windows/build.ps1` paketi aynı numarayla, ilk hanesi bir
-  artırılmış olarak üretir (uygulama 0.8.8 ise paket 1.8.8.0). Uygulamanın
+  artırılmış olarak üretir (uygulama 0.9.0 ise paket 1.9.0.0). Uygulamanın
   gösterdiği sürüm ve etiket değişmez.
 - **Yayınlanmamış değişiklikler** `## [Yayınlanmamış]` başlığında toplanır.
   Uygulama içi sürüm notları ayrıştırıcısı
@@ -54,19 +54,20 @@ yeni bir giriş ya da birleştirme olduğunda ikisi birlikte güncellenir.
 | v2.2.1      | 0.2.1                                  |
 | v2.3.0      | 0.4.3 (0.3.0 bu girişte birleştirildi) |
 | v2.4.3      | 0.4.3                                  |
-| v0.5.0      | 0.8.8 (0.5.0 bu girişte birleştirildi) |
-| v0.6.0      | 0.8.8 (0.6.0 bu girişte birleştirildi) |
-| v0.7.0      | 0.8.8 (0.7.0 bu girişte birleştirildi) |
-| v0.7.1      | 0.8.8 (0.7.1 bu girişte birleştirildi) |
-| v0.8.0      | 0.8.8 (0.8.0 bu girişte birleştirildi) |
-| v0.8.1      | 0.8.8 (0.8.1 bu girişte birleştirildi) |
-| v0.8.2      | 0.8.8 (0.8.2 bu girişte birleştirildi) |
-| v0.8.3      | 0.8.8 (0.8.3 bu girişte birleştirildi) |
-| v0.8.4      | 0.8.8 (0.8.4 bu girişte birleştirildi) |
-| v0.8.5      | 0.8.8 (0.8.5 bu girişte birleştirildi) |
-| v0.8.6      | 0.8.8 (0.8.6 bu girişte birleştirildi) |
-| v0.8.7      | 0.8.8 (0.8.7 bu girişte birleştirildi) |
-| v0.8.8      | 0.8.8                                  |
+| v0.5.0      | 0.9.0 (0.5.0 bu girişte birleştirildi) |
+| v0.6.0      | 0.9.0 (0.6.0 bu girişte birleştirildi) |
+| v0.7.0      | 0.9.0 (0.7.0 bu girişte birleştirildi) |
+| v0.7.1      | 0.9.0 (0.7.1 bu girişte birleştirildi) |
+| v0.8.0      | 0.9.0 (0.8.0 bu girişte birleştirildi) |
+| v0.8.1      | 0.9.0 (0.8.1 bu girişte birleştirildi) |
+| v0.8.2      | 0.9.0 (0.8.2 bu girişte birleştirildi) |
+| v0.8.3      | 0.9.0 (0.8.3 bu girişte birleştirildi) |
+| v0.8.4      | 0.9.0 (0.8.4 bu girişte birleştirildi) |
+| v0.8.5      | 0.9.0 (0.8.5 bu girişte birleştirildi) |
+| v0.8.6      | 0.9.0 (0.8.6 bu girişte birleştirildi) |
+| v0.8.7      | 0.9.0 (0.8.7 bu girişte birleştirildi) |
+| v0.8.8      | 0.9.0 (0.8.8 bu girişte birleştirildi) |
+| v0.9.0      | 0.9.0                                  |
 
 Dikkat edilecekler:
 
