@@ -8,7 +8,10 @@ import { t } from "@/shared/i18n";
 
 export function RemoveSavedKeywordsError({ message }: { message: string }) {
   return (
-    <div className="flex items-start gap-2 rounded-box border border-error/30 bg-error/10 p-3 text-sm text-[var(--ink-error)]">
+    <div
+      role="alert"
+      className="flex items-start gap-2 rounded-box border border-error/30 bg-error/10 p-3 text-sm text-[var(--ink-error)]"
+    >
       <AlertCircle className="mt-0.5 size-4 shrink-0" />
       <span>{message}</span>
     </div>

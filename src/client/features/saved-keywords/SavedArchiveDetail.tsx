@@ -98,10 +98,16 @@ export function SavedArchiveDetail({
               : "text-muted"
           }
         >
-          {change
-            ? (!change.neutral ? (change.improved ? "↑ " : "↓ ") : "") +
-              change.text
-            : t("Karşılaştırma yok")}
+          {change ? (
+            <>
+              {!change.neutral ? (
+                <span aria-hidden="true">{change.improved ? "↑ " : "↓ "}</span>
+              ) : null}
+              {change.text}
+            </>
+          ) : (
+            t("Karşılaştırma yok")
+          )}
         </p>
         <details className="max-w-prose space-y-1.5 text-sm text-muted">
           <summary className="min-h-11 cursor-pointer">

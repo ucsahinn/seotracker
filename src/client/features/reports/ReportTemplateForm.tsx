@@ -205,7 +205,9 @@ function Labelled({
       {children}
       {hint ? <p className="text-xs text-muted">{hint}</p> : null}
       {error ? (
-        <p className="text-sm text-[var(--ink-error)]">{error}</p>
+        <p role="alert" className="text-sm text-[var(--ink-error)]">
+          {error}
+        </p>
       ) : null}
     </label>
   );
