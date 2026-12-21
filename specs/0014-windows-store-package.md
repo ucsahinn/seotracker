@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted. Built and packed by `packaging/windows/build.ps1`; not yet submitted to the Store, and the packaged code paths have not run on a machine (see "Not verified yet").
+Accepted. Built and packed by `packaging/windows/build.ps1`. The name is reserved in Partner Center (Store ID `9NSJQM9N6XS3`, identity `VaultekBiliim.seowatcher`, publisher display name "Vaultek Bilişim"); the identity is set as the `MSIX_*` repository variables of `ucsahinn/seotracker`, so every Windows package run builds a Store-ready `seowatcher-<version>.msix` artifact and smoke-installs it with a throwaway certificate. The first submission (0.9.0) is in progress; the items under "Not verified yet" that need a Store-signed install stay open until it is certified.
 
 ## What it does
 
