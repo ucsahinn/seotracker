@@ -1408,6 +1408,9 @@ namespace SeoWatcher
         // offers a one-click GitHub report with the diagnostics attached.
         public const string EngineCrashMessage = "Uygulamanın motoru çöktü: ";
         public static volatile string LastCommand;
+        /// <summary>Windows is signing out or shutting down and ends the server
+        /// itself: not a crash, and nothing to start again.</summary>
+        public static volatile bool SessionEnding;
         private const long ServerLogMax = 5 * 1024 * 1024;
         private static readonly TimeSpan MigrateTimeout = TimeSpan.FromMinutes(15);
 
@@ -1628,6 +1631,11 @@ namespace SeoWatcher
                 if (!IsCurrent(gen)) return;
                 int code = 0;
                 try { code = started.ExitCode; } catch { }
+                if (SessionEnding)
+                {
+                    LauncherLog.Write("server ended with the Windows session (exit " + code + ")");
+                    return;
+                }
                 LauncherLog.Write("server stopped by itself (exit " + code + ")");
                 SafeLog("launcher: server stopped by itself (exit " + code + ")");
                 Emit(gen, Crashed, "Sunucu kendiliğinden kapandı (çıkış kodu " + code + ").");
@@ -1998,6 +2006,11 @@ namespace SeoWatcher
             ui = new Control();
             ui.CreateControl();
             var handle = ui.Handle; // forces the handle now, on this thread
+            SystemEvents.SessionEnding += (s, e) =>
+            {
+                Server.SessionEnding = true;
+                LauncherLog.Write("session ending: " + e.Reason);
+            };
 
             var config = Config.Load();
             Version previous, current = Updater.Current();
@@ -2309,6 +2322,7 @@ namespace SeoWatcher
         private void OnCrashed(string message)
         {
             url = null;
+            if (quitting || Server.SessionEnding) return;
             var now = DateTime.UtcNow;
             crashes.RemoveAll(t => now - t > TimeSpan.FromMinutes(10));
             crashes.Add(now);
@@ -2910,8 +2924,26 @@ namespace SeoWatcher
             if (StorePackage.IsPackaged) return StorePackage.StartupEnabled();
             using (var key = Registry.CurrentUser.OpenSubKey(RunKey, false))
             {
-                return key != null && key.GetValue(Program.AppName) != null;
+                return key != null && key.GetValue(Program.AppName) != null && !DisabledInWindows(Registry.CurrentUser);
             }
+        }
+
+        private const string ApprovedKey = "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run";
+
+        /// <summary>Task Manager and Settings → Startup apps switch a Run value
+        /// off without removing it: the first byte of its StartupApproved entry
+        /// is odd. Windows then skips it at sign-in.</summary>
+        private static bool DisabledInWindows(RegistryKey hive)
+        {
+            try
+            {
+                using (var key = hive.OpenSubKey(ApprovedKey, false))
+                {
+                    var bytes = key == null ? null : key.GetValue(Program.AppName) as byte[];
+                    return bytes != null && bytes.Length > 0 && (bytes[0] & 1) == 1;
+                }
+            }
+            catch { return false; }
         }
 
         public static bool IsEnabledForAllUsers()
@@ -2921,7 +2953,7 @@ namespace SeoWatcher
                 using (var hklm = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64))
                 using (var key = hklm.OpenSubKey(RunKey, false))
                 {
-                    return key != null && key.GetValue(Program.AppName) != null;
+                    return key != null && key.GetValue(Program.AppName) != null && !DisabledInWindows(hklm);
                 }
             }
             catch { return false; }
@@ -2935,6 +2967,19 @@ namespace SeoWatcher
                 if (key == null) return;
                 if (enabled) key.SetValue(Program.AppName, Command());
                 else key.DeleteValue(Program.AppName, false);
+            }
+            // Switching it on from the app overrides an earlier "off" in
+            // Startup apps, which would otherwise keep skipping the value.
+            if (enabled)
+            {
+                try
+                {
+                    using (var key = Registry.CurrentUser.OpenSubKey(ApprovedKey, true))
+                    {
+                        if (key != null) key.DeleteValue(Program.AppName, false);
+                    }
+                }
+                catch { }
             }
         }
 

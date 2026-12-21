@@ -54,7 +54,9 @@ if ($LASTEXITCODE -ne 0) { throw 'Store package test compilation failed.' }
 & $storeExe
 if ($LASTEXITCODE -ne 0) { throw 'Store package tests failed.' }
 Remove-Item -LiteralPath $storeExe
-$pnpmCommand = (Get-Command pnpm.cmd -ErrorAction Stop).Source
+# npm and corepack install pnpm.cmd; winget and the standalone installer, pnpm.exe.
+$pnpmCommand = (Get-Command pnpm.cmd, pnpm.exe -ErrorAction SilentlyContinue | Select-Object -First 1).Source
+if (-not $pnpmCommand) { throw 'pnpm was not found on PATH.' }
 & $pnpmCommand exec tsx (Join-Path $PSScriptRoot 'probe-windows-settings.ts') $testExe
 if ($LASTEXITCODE -ne 0) { throw 'TypeScript/native bridge consumer probe failed.' }
 Remove-Item -LiteralPath $testExe, $testLibrary, $updatePolicyExe, $runtimeSafetyExe, $progressExe
